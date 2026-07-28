@@ -1,0 +1,553 @@
+{
+  "categories": {
+    "python": {
+      "label": "Python",
+      "snippets": [
+        {
+          "id": "py_201",
+          "difficulty": 1,
+          "goal": "Check if a number is odd.",
+          "code_lines": [
+            "def is_odd(n):",
+            "    return n % 2 ___BLANK___ 1"
+          ],
+          "blank_line_index": 1,
+          "options": ["==", "!=", ">=", "<="],
+          "correct_option": "==",
+          "explanation": "Use == to compare if the remainder equals 1."
+        },
+        {
+          "id": "py_202",
+          "difficulty": 1,
+          "goal": "Print each character in a string.",
+          "code_lines": [
+            "word = \"hello\"",
+            "for char ___BLANK___ word:",
+            "    print(char)"
+          ],
+          "blank_line_index": 1,
+          "options": ["in", "from", "at", "through"],
+          "correct_option": "in",
+          "explanation": "'in' iterates over each character in the string."
+        },
+        {
+          "id": "py_203",
+          "difficulty": 1,
+          "goal": "Set the variable y to 20.",
+          "code_lines": [
+            "y ___BLANK___ 20",
+            "print(y * 2)"
+          ],
+          "blank_line_index": 0,
+          "options": ["=", "+=", "-=", "*="],
+          "correct_option": "=",
+          "explanation": "Use = for assignment."
+        },
+        {
+          "id": "py_204",
+          "difficulty": 1,
+          "goal": "Loop from 1 to 5 inclusive.",
+          "code_lines": [
+            "for i in range(1, ___BLANK___):",
+            "    print(i)  # prints 1,2,3,4,5"
+          ],
+          "blank_line_index": 0,
+          "options": ["6", "5", "4", "7"],
+          "correct_option": "6",
+          "explanation": "range(1,6) generates numbers 1 through 5."
+        },
+        {
+          "id": "py_205",
+          "difficulty": 1,
+          "goal": "Print 'even' if number is divisible by 2.",
+          "code_lines": [
+            "if num ___BLANK___ 2 == 0:",
+            "    print('even')"
+          ],
+          "blank_line_index": 0,
+          "options": ["%", "/", "*", "//"],
+          "correct_option": "%",
+          "explanation": "The modulo operator % returns the remainder."
+        },
+        {
+          "id": "py_206",
+          "difficulty": 2,
+          "goal": "Use f-string to insert the age variable.",
+          "code_lines": [
+            "age = 25",
+            "print(f\"I am ___BLANK___ years old\")"
+          ],
+          "blank_line_index": 1,
+          "options": ["{age}", "[age]", "(age)", "<age>"],
+          "correct_option": "{age}",
+          "explanation": "f-strings use curly braces {} for interpolation."
+        },
+        {
+          "id": "py_207",
+          "difficulty": 2,
+          "goal": "Open file.txt for reading.",
+          "code_lines": [
+            "with open('file.txt', 'r') ___BLANK___ f:",
+            "    data = f.read()"
+          ],
+          "blank_line_index": 0,
+          "options": ["as", "to", "for", "by"],
+          "correct_option": "as",
+          "explanation": "'as' assigns the file object to variable f."
+        },
+        {
+          "id": "py_208",
+          "difficulty": 2,
+          "goal": "Catch a ZeroDivisionError.",
+          "code_lines": [
+            "try:",
+            "    x = 1/0",
+            "___BLANK___ ZeroDivisionError:",
+            "    print('Cannot divide by zero')"
+          ],
+          "blank_line_index": 2,
+          "options": ["except", "catch", "finally", "else"],
+          "correct_option": "except",
+          "explanation": "'except' catches specific exceptions."
+        },
+        {
+          "id": "py_209",
+          "difficulty": 2,
+          "goal": "Create a list of cubes from 0 to 4.",
+          "code_lines": [
+            "cubes = [x___BLANK___3 for x in range(5)]"
+          ],
+          "blank_line_index": 0,
+          "options": ["**", "^", "x", "*"],
+          "correct_option": "**",
+          "explanation": "** is exponentiation; x**3 gives x cubed."
+        },
+        {
+          "id": "py_210",
+          "difficulty": 3,
+          "goal": "Add a method to return the object's string representation.",
+          "code_lines": [
+            "class Person:",
+            "    def ___BLANK___(self):",
+            "        return f\"Person named {self.name}\""
+          ],
+          "blank_line_index": 1,
+          "options": ["__str__", "__init__", "__repr__", "__call__"],
+          "correct_option": "__str__",
+          "explanation": "__str__ defines the string representation when using print()."
+        }
+      ]
+    },
+    "cpp": {
+      "label": "C / C++",
+      "snippets": [
+        {
+          "id": "cpp_201",
+          "difficulty": 1,
+          "goal": "Print a number using printf.",
+          "code_lines": [
+            "int num = 42;",
+            "printf(\"%d\", ___BLANK___);"
+          ],
+          "blank_line_index": 1,
+          "options": ["num", "42", "\"num\"", "&num"],
+          "correct_option": "num",
+          "explanation": "Pass the variable num to printf."
+        },
+        {
+          "id": "cpp_202",
+          "difficulty": 1,
+          "goal": "Decrease x by 1.",
+          "code_lines": [
+            "int x = 10;",
+            "x___BLANK___;",
+            "printf(\"%d\", x);  // Outputs: 9"
+          ],
+          "blank_line_index": 1,
+          "options": ["--", "++", "-=", "-"],
+          "correct_option": "--",
+          "explanation": "The decrement operator '--' decreases the value by 1."
+        },
+        {
+          "id": "cpp_203",
+          "difficulty": 1,
+          "goal": "Print 'yes' if x equals 5.",
+          "code_lines": [
+            "if (x ___BLANK___ 5) {",
+            "    printf(\"yes\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["==", "=", "!=", ">="],
+          "correct_option": "==",
+          "explanation": "== is the equality comparison operator."
+        },
+        {
+          "id": "cpp_204",
+          "difficulty": 1,
+          "goal": "Loop while i is less than 3.",
+          "code_lines": [
+            "int i = 0;",
+            "while (i ___BLANK___ 3) {",
+            "    printf(\"%d\", i);",
+            "    i++;",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["<", ">", "==", "!="],
+          "correct_option": "<",
+          "explanation": "Loop runs while i is less than 3 (prints 0,1,2)."
+        },
+        {
+          "id": "cpp_205",
+          "difficulty": 1,
+          "goal": "Access the third element of the array.",
+          "code_lines": [
+            "int arr[5] = {10, 20, 30, 40, 50};",
+            "printf(\"%d\", arr[___BLANK___]);  // Outputs: 30"
+          ],
+          "blank_line_index": 1,
+          "options": ["2", "3", "1", "4"],
+          "correct_option": "2",
+          "explanation": "Arrays are 0-indexed, so arr[2] is the third element."
+        },
+        {
+          "id": "cpp_206",
+          "difficulty": 2,
+          "goal": "Calculate the difference between a and b.",
+          "code_lines": [
+            "int diff = a ___BLANK___ b;",
+            "printf(\"%d\", diff);"
+          ],
+          "blank_line_index": 0,
+          "options": ["-", "+", "*", "/"],
+          "correct_option": "-",
+          "explanation": "The - operator subtracts b from a."
+        },
+        {
+          "id": "cpp_207",
+          "difficulty": 2,
+          "goal": "Read input from the user.",
+          "code_lines": [
+            "int age;",
+            "scanf(\"%d\", ___BLANK___age);"
+          ],
+          "blank_line_index": 1,
+          "options": ["&", "*", "#", "@"],
+          "correct_option": "&",
+          "explanation": "& gives the address of age for scanf to store the input."
+        },
+        {
+          "id": "cpp_208",
+          "difficulty": 2,
+          "goal": "Store the address of x in a pointer.",
+          "code_lines": [
+            "int x = 5;",
+            "int* ptr = ___BLANK___x;"
+          ],
+          "blank_line_index": 1,
+          "options": ["&", "*", "#", "@"],
+          "correct_option": "&",
+          "explanation": "&x gets the memory address of x."
+        },
+        {
+          "id": "cpp_209",
+          "difficulty": 3,
+          "goal": "Check if a is greater than b.",
+          "code_lines": [
+            "if (a ___BLANK___ b) {",
+            "    printf(\"a is larger\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": [">", "<", "==", "!="],
+          "correct_option": ">",
+          "explanation": "> checks if a is greater than b."
+        },
+        {
+          "id": "cpp_210",
+          "difficulty": 3,
+          "goal": "Calculate the quotient when dividing.",
+          "code_lines": [
+            "int result = 10 ___BLANK___ 3;",
+            "printf(\"%d\", result);  // Outputs: 3"
+          ],
+          "blank_line_index": 0,
+          "options": ["/", "%", "*", "+"],
+          "correct_option": "/",
+          "explanation": "/ performs integer division (10/3 = 3)."
+        }
+      ]
+    },
+    "java": {
+      "label": "Java",
+      "snippets": [
+        {
+          "id": "java_201",
+          "difficulty": 1,
+          "goal": "Print a message to the console.",
+          "code_lines": [
+            "System.out.___BLANK___(\"Hello\");"
+          ],
+          "blank_line_index": 0,
+          "options": ["println", "print", "printf", "write"],
+          "correct_option": "println",
+          "explanation": "println prints and adds a newline."
+        },
+        {
+          "id": "java_202",
+          "difficulty": 1,
+          "goal": "Assign a value to a variable.",
+          "code_lines": [
+            "int score ___BLANK___ 100;"
+          ],
+          "blank_line_index": 0,
+          "options": ["=", "==", "!=", "+="],
+          "correct_option": "=",
+          "explanation": "= is the assignment operator."
+        },
+        {
+          "id": "java_203",
+          "difficulty": 1,
+          "goal": "Check if x is less than or equal to y.",
+          "code_lines": [
+            "if (x ___BLANK___ y) {",
+            "    System.out.println(\"x is smaller or equal\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["<=", ">=", "==", "!="],
+          "correct_option": "<=",
+          "explanation": "<= checks if x is less than or equal to y."
+        },
+        {
+          "id": "java_204",
+          "difficulty": 1,
+          "goal": "Loop from 0 to 9.",
+          "code_lines": [
+            "for (int i = 0; i ___BLANK___ 10; i++) {",
+            "    System.out.println(i);",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["<", ">", "==", "!="],
+          "correct_option": "<",
+          "explanation": "Loop runs while i < 10 (prints 0-9)."
+        },
+        {
+          "id": "java_205",
+          "difficulty": 1,
+          "goal": "Access the second element of the array.",
+          "code_lines": [
+            "int[] arr = {5, 10, 15};",
+            "System.out.println(arr[___BLANK___]);  // Outputs: 10"
+          ],
+          "blank_line_index": 1,
+          "options": ["1", "0", "2", "3"],
+          "correct_option": "1",
+          "explanation": "Arrays are 0-indexed, so arr[1] is the second element."
+        },
+        {
+          "id": "java_206",
+          "difficulty": 2,
+          "goal": "Find the length of a string.",
+          "code_lines": [
+            "String name = \"Java\";",
+            "int len = name.___BLANK___();  // Outputs: 4"
+          ],
+          "blank_line_index": 1,
+          "options": ["length", "size", "count", "len"],
+          "correct_option": "length",
+          "explanation": "String.length() returns the number of characters."
+        },
+        {
+          "id": "java_207",
+          "difficulty": 2,
+          "goal": "Handle an exception.",
+          "code_lines": [
+            "try {",
+            "    int x = 5/0;",
+            "} ___BLANK___ (Exception e) {",
+            "    System.out.println(\"Error\");",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["catch", "finally", "throws", "try"],
+          "correct_option": "catch",
+          "explanation": "catch is used to handle exceptions in Java."
+        },
+        {
+          "id": "java_208",
+          "difficulty": 2,
+          "goal": "Add an element to an ArrayList.",
+          "code_lines": [
+            "ArrayList<String> list = new ArrayList<>();",
+            "list.___BLANK___(\"apple\");"
+          ],
+          "blank_line_index": 1,
+          "options": ["add", "push", "append", "insert"],
+          "correct_option": "add",
+          "explanation": "ArrayList uses add() to append elements."
+        },
+        {
+          "id": "java_209",
+          "difficulty": 3,
+          "goal": "Check if a character is a digit.",
+          "code_lines": [
+            "char c = '5';",
+            "if (Character.___BLANK___(c)) {",
+            "    System.out.println(\"Digit!\");",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["isDigit", "isNumber", "isNumeric", "isInt"],
+          "correct_option": "isDigit",
+          "explanation": "Character.isDigit() checks if a character is a digit."
+        },
+        {
+          "id": "java_210",
+          "difficulty": 3,
+          "goal": "Create a new array of integers.",
+          "code_lines": [
+            "int[] numbers = ___BLANK___ int[5];"
+          ],
+          "blank_line_index": 0,
+          "options": ["new", "create", "make", "init"],
+          "correct_option": "new",
+          "explanation": "new is used to create an array object."
+        }
+      ]
+    },
+    "arduino": {
+      "label": "Arduino",
+      "snippets": [
+        {
+          "id": "ard_201",
+          "difficulty": 1,
+          "goal": "Turn the LED on.",
+          "code_lines": [
+            "digitalWrite(13, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["HIGH", "LOW", "OUTPUT", "INPUT"],
+          "correct_option": "HIGH",
+          "explanation": "HIGH sets the pin to 5V (turns LED on)."
+        },
+        {
+          "id": "ard_202",
+          "difficulty": 1,
+          "goal": "Set pin 9 as an output.",
+          "code_lines": [
+            "pinMode(9, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["OUTPUT", "INPUT", "INPUT_PULLUP", "LOW"],
+          "correct_option": "OUTPUT",
+          "explanation": "pinMode(9, OUTPUT) configures pin 9 as output."
+        },
+        {
+          "id": "ard_203",
+          "difficulty": 1,
+          "goal": "Pause the program for 1 second.",
+          "code_lines": [
+            "___BLANK___(1000);"
+          ],
+          "blank_line_index": 0,
+          "options": ["delay", "wait", "pause", "sleep"],
+          "correct_option": "delay",
+          "explanation": "delay(1000) pauses for 1000 milliseconds."
+        },
+        {
+          "id": "ard_204",
+          "difficulty": 1,
+          "goal": "Read the value from analog pin A0.",
+          "code_lines": [
+            "int value = ___BLANK___(A0);"
+          ],
+          "blank_line_index": 0,
+          "options": ["analogRead", "digitalRead", "analogWrite", "digitalWrite"],
+          "correct_option": "analogRead",
+          "explanation": "analogRead(A0) reads from analog pin 0."
+        },
+        {
+          "id": "ard_205",
+          "difficulty": 2,
+          "goal": "Print a value with a newline.",
+          "code_lines": [
+            "Serial.___BLANK___(42);"
+          ],
+          "blank_line_index": 0,
+          "options": ["println", "print", "begin", "write"],
+          "correct_option": "println",
+          "explanation": "println prints the value followed by a newline."
+        },
+        {
+          "id": "ard_206",
+          "difficulty": 2,
+          "goal": "Start serial communication.",
+          "code_lines": [
+            "Serial.___BLANK___(9600);"
+          ],
+          "blank_line_index": 0,
+          "options": ["begin", "start", "init", "setup"],
+          "correct_option": "begin",
+          "explanation": "Serial.begin(9600) starts serial at 9600 baud."
+        },
+        {
+          "id": "ard_207",
+          "difficulty": 2,
+          "goal": "Check if pin 2 is HIGH.",
+          "code_lines": [
+            "if (digitalRead(2) ___BLANK___ HIGH) {",
+            "    Serial.println(\"Button pressed\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["==", "=", "!=", ">="],
+          "correct_option": "==",
+          "explanation": "== compares if the value equals HIGH."
+        },
+        {
+          "id": "ard_208",
+          "difficulty": 3,
+          "goal": "Output PWM to pin 9 with value 128.",
+          "code_lines": [
+            "___BLANK___(9, 128);"
+          ],
+          "blank_line_index": 0,
+          "options": ["analogWrite", "digitalWrite", "analogRead", "pwmWrite"],
+          "correct_option": "analogWrite",
+          "explanation": "analogWrite outputs a PWM signal with duty cycle 128/255."
+        },
+        {
+          "id": "ard_209",
+          "difficulty": 3,
+          "goal": "Check if x is between 0 and 100.",
+          "code_lines": [
+            "if (x >= 0 ___BLANK___ x <= 100) {",
+            "    Serial.println(\"In range\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["&&", "||", "&", "|"],
+          "correct_option": "&&",
+          "explanation": "&& requires both conditions to be true."
+        },
+        {
+          "id": "ard_210",
+          "difficulty": 3,
+          "goal": "Wait for serial data to arrive.",
+          "code_lines": [
+            "if (Serial.___BLANK___() > 0) {",
+            "    char c = Serial.read();",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["available", "read", "peek", "ready"],
+          "correct_option": "available",
+          "explanation": "available() returns the number of bytes waiting."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,591 @@
+{
+  "categories": {
+    "python": {
+      "label": "Python",
+      "snippets": [
+        {
+          "id": "py_401",
+          "difficulty": 1,
+          "goal": "Get the last element of a list.",
+          "code_lines": [
+            "colors = [\"red\", \"green\", \"blue\"]",
+            "last = colors[___BLANK___]",
+            "print(last)  # Outputs: blue"
+          ],
+          "blank_line_index": 1,
+          "options": ["-1", "1", "0", "3"],
+          "correct_option": "-1",
+          "explanation": "-1 indexes from the end of the list."
+        },
+        {
+          "id": "py_402",
+          "difficulty": 1,
+          "goal": "Check if a variable is greater than or equal to 10.",
+          "code_lines": [
+            "if x ___BLANK___ 10:",
+            "    print(\"x is 10 or more\")"
+          ],
+          "blank_line_index": 0,
+          "options": [">=", "<=", "==", "!="],
+          "correct_option": ">=",
+          "explanation": ">= checks if x is greater than or equal to 10."
+        },
+        {
+          "id": "py_403",
+          "difficulty": 1,
+          "goal": "Create a tuple with three values.",
+          "code_lines": [
+            "my_tuple = (1, 2, ___BLANK___)"
+          ],
+          "blank_line_index": 0,
+          "options": ["3", "4", "5", "6"],
+          "correct_option": "3",
+          "explanation": "A tuple can hold multiple values, here we need 3."
+        },
+        {
+          "id": "py_404",
+          "difficulty": 1,
+          "goal": "Print the length of a string.",
+          "code_lines": [
+            "name = \"Python\"",
+            "print(___BLANK___(name))  # Outputs: 6"
+          ],
+          "blank_line_index": 1,
+          "options": ["len", "count", "size", "length"],
+          "correct_option": "len",
+          "explanation": "len() returns the number of characters in a string."
+        },
+        {
+          "id": "py_405",
+          "difficulty": 1,
+          "goal": "Use a while loop to count to 5.",
+          "code_lines": [
+            "count = 0",
+            "while count ___BLANK___ 5:",
+            "    count += 1"
+          ],
+          "blank_line_index": 1,
+          "options": ["<", ">", "==", "!="],
+          "correct_option": "<",
+          "explanation": "count < 5 means loop runs while count is 0-4."
+        },
+        {
+          "id": "py_406",
+          "difficulty": 2,
+          "goal": "Sort a list in ascending order.",
+          "code_lines": [
+            "numbers = [3, 1, 4, 2]",
+            "numbers.___BLANK___()",
+            "print(numbers)  # Outputs: [1, 2, 3, 4]"
+          ],
+          "blank_line_index": 1,
+          "options": ["sort", "sorted", "reverse", "order"],
+          "correct_option": "sort",
+          "explanation": "sort() sorts the list in place in ascending order."
+        },
+        {
+          "id": "py_407",
+          "difficulty": 2,
+          "goal": "Use a dictionary to store a value.",
+          "code_lines": [
+            "ages = {\"Alice\": 25, \"Bob\": ___BLANK___}",
+            "print(ages[\"Bob\"])  # Outputs: 30"
+          ],
+          "blank_line_index": 0,
+          "options": ["30", "25", "40", "35"],
+          "correct_option": "30",
+          "explanation": "The dictionary maps 'Bob' to 30."
+        },
+        {
+          "id": "py_408",
+          "difficulty": 2,
+          "goal": "Check if a string ends with a suffix.",
+          "code_lines": [
+            "filename = \"image.jpg\"",
+            "if filename.___BLANK___(\".jpg\"):",
+            "    print(\"It's a JPG image\")"
+          ],
+          "blank_line_index": 1,
+          "options": ["endswith", "startswith", "contains", "find"],
+          "correct_option": "endswith",
+          "explanation": "endswith() checks if the string ends with the given suffix."
+        },
+        {
+          "id": "py_409",
+          "difficulty": 2,
+          "goal": "Use a list comprehension to double each value.",
+          "code_lines": [
+            "nums = [1, 2, 3]",
+            "doubled = [x ___BLANK___ 2 for x in nums]",
+            "print(doubled)  # Outputs: [2, 4, 6]"
+          ],
+          "blank_line_index": 1,
+          "options": ["*", "+", "-", "/"],
+          "correct_option": "*",
+          "explanation": "* multiplies each element by 2 in the list comprehension."
+        },
+        {
+          "id": "py_410",
+          "difficulty": 3,
+          "goal": "Define a generator function.",
+          "code_lines": [
+            "def count_up_to(n):",
+            "    i = 0",
+            "    while i < n:",
+            "        ___BLANK___ i",
+            "        i += 1"
+          ],
+          "blank_line_index": 3,
+          "options": ["yield", "return", "print", "pass"],
+          "correct_option": "yield",
+          "explanation": "yield makes the function a generator that produces values on demand."
+        }
+      ]
+    },
+    "cpp": {
+      "label": "C / C++",
+      "snippets": [
+        {
+          "id": "cpp_401",
+          "difficulty": 1,
+          "goal": "Print the address of a variable.",
+          "code_lines": [
+            "int x = 10;",
+            "printf(\"%p\", (void*)___BLANK___x);"
+          ],
+          "blank_line_index": 1,
+          "options": ["&", "*", "#", "@"],
+          "correct_option": "&",
+          "explanation": "&x gets the memory address of variable x."
+        },
+        {
+          "id": "cpp_402",
+          "difficulty": 1,
+          "goal": "Use the logical OR operator.",
+          "code_lines": [
+            "if (x > 0 ___BLANK___ y > 0) {",
+            "    printf(\"At least one is positive\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["||", "&&", "|", "&"],
+          "correct_option": "||",
+          "explanation": "|| is the logical OR operator in C/C++."
+        },
+        {
+          "id": "cpp_403",
+          "difficulty": 1,
+          "goal": "Decrement x by 2.",
+          "code_lines": [
+            "x ___BLANK___ 2;",
+            "printf(\"%d\", x);"
+          ],
+          "blank_line_index": 0,
+          "options": ["-=", "--", "=", "+="],
+          "correct_option": "-=",
+          "explanation": "-= subtracts 2 from x and assigns the result."
+        },
+        {
+          "id": "cpp_404",
+          "difficulty": 1,
+          "goal": "Include the string library.",
+          "code_lines": [
+            "___BLANK___ <string.h>",
+            "char str[20] = \"Hello\";",
+            "strlen(str);"
+          ],
+          "blank_line_index": 0,
+          "options": ["#include", "#define", "#ifdef", "import"],
+          "correct_option": "#include",
+          "explanation": "#include is used to include header files."
+        },
+        {
+          "id": "cpp_405",
+          "difficulty": 1,
+          "goal": "Create a simple while loop.",
+          "code_lines": [
+            "int i = 0;",
+            "___BLANK___ (i < 5) {",
+            "    printf(\"%d\", i);",
+            "    i++;",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["while", "for", "do", "if"],
+          "correct_option": "while",
+          "explanation": "while creates a loop that continues while the condition is true."
+        },
+        {
+          "id": "cpp_406",
+          "difficulty": 2,
+          "goal": "Get the remainder of a division.",
+          "code_lines": [
+            "int result = 17 ___BLANK___ 5;",
+            "printf(\"%d\", result);  // Outputs: 2"
+          ],
+          "blank_line_index": 0,
+          "options": ["%", "/", "*", "+"],
+          "correct_option": "%",
+          "explanation": "% gives the remainder (17/5 = 3 remainder 2)."
+        },
+        {
+          "id": "cpp_407",
+          "difficulty": 2,
+          "goal": "Compare two strings.",
+          "code_lines": [
+            "char s1[] = \"abc\";",
+            "char s2[] = \"abc\";",
+            "if (___BLANK___(s1, s2) == 0) {",
+            "    printf(\"Equal\");",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["strcmp", "strcpy", "strlen", "strcat"],
+          "correct_option": "strcmp",
+          "explanation": "strcmp() compares two strings and returns 0 if equal."
+        },
+        {
+          "id": "cpp_408",
+          "difficulty": 2,
+          "goal": "Use a function prototype.",
+          "code_lines": [
+            "___BLANK___ int add(int a, int b);",
+            "",
+            "int main() {",
+            "    int sum = add(5, 3);",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["extern", "static", "const", "volatile"],
+          "correct_option": "extern",
+          "explanation": "extern declares a function that is defined elsewhere."
+        },
+        {
+          "id": "cpp_409",
+          "difficulty": 3,
+          "goal": "Check if a character is a letter.",
+          "code_lines": [
+            "char c = 'A';",
+            "if (___BLANK___(c)) {",
+            "    printf(\"Letter\");",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["isalpha", "isdigit", "isalnum", "isspace"],
+          "correct_option": "isalpha",
+          "explanation": "isalpha() checks if a character is alphabetic (A-Z or a-z)."
+        },
+        {
+          "id": "cpp_410",
+          "difficulty": 3,
+          "goal": "Use a ternary operator.",
+          "code_lines": [
+            "int max = (a > b) ___BLANK___ a : b;",
+            "printf(\"%d\", max);"
+          ],
+          "blank_line_index": 0,
+          "options": ["?", ":", "=", "!"],
+          "correct_option": "?",
+          "explanation": "The ternary operator uses ? to conditionally choose between two values."
+        }
+      ]
+    },
+    "java": {
+      "label": "Java",
+      "snippets": [
+        {
+          "id": "java_401",
+          "difficulty": 1,
+          "goal": "Check if a boolean is true.",
+          "code_lines": [
+            "boolean isReady = true;",
+            "if (___BLANK___isReady) {",
+            "    System.out.println(\"Ready!\");",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["!", "&", "|", "~"],
+          "correct_option": "!",
+          "explanation": "! negates the boolean value (checks if not ready)."
+        },
+        {
+          "id": "java_402",
+          "difficulty": 1,
+          "goal": "Add two floating point numbers.",
+          "code_lines": [
+            "float a = 3.5f;",
+            "float b = 2.5f;",
+            "float sum = a ___BLANK___ b;"
+          ],
+          "blank_line_index": 2,
+          "options": ["+", "-", "*", "/"],
+          "correct_option": "+",
+          "explanation": "+ adds two numbers together."
+        },
+        {
+          "id": "java_403",
+          "difficulty": 1,
+          "goal": "Convert a number to a string.",
+          "code_lines": [
+            "int num = 100;",
+            "String text = Integer.___BLANK___(num);"
+          ],
+          "blank_line_index": 1,
+          "options": ["toString", "parseInt", "valueOf", "toStr"],
+          "correct_option": "toString",
+          "explanation": "Integer.toString() converts an int to a String."
+        },
+        {
+          "id": "java_404",
+          "difficulty": 1,
+          "goal": "Use an if-else statement.",
+          "code_lines": [
+            "if (x > 0) {",
+            "    System.out.println(\"Positive\");",
+            "} ___BLANK___ {",
+            "    System.out.println(\"Not positive\");",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["else", "else if", "finally", "then"],
+          "correct_option": "else",
+          "explanation": "else executes when the if condition is false."
+        },
+        {
+          "id": "java_405",
+          "difficulty": 1,
+          "goal": "Declare an array with values.",
+          "code_lines": [
+            "int[] nums = {10, 20, ___BLANK___};",
+            "System.out.println(nums[2]);  // Outputs: 30"
+          ],
+          "blank_line_index": 0,
+          "options": ["30", "40", "50", "60"],
+          "correct_option": "30",
+          "explanation": "The array needs 30 as the third element."
+        },
+        {
+          "id": "java_406",
+          "difficulty": 2,
+          "goal": "Check if a string is empty.",
+          "code_lines": [
+            "String s = \"\";",
+            "if (s.___BLANK___()) {",
+            "    System.out.println(\"Empty string\");",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["isEmpty", "isBlank", "length", "empty"],
+          "correct_option": "isEmpty",
+          "explanation": "isEmpty() returns true if the string length is 0."
+        },
+        {
+          "id": "java_407",
+          "difficulty": 2,
+          "goal": "Loop through a collection.",
+          "code_lines": [
+            "ArrayList<String> names = new ArrayList<>();",
+            "names.add(\"Alice\");",
+            "for (String name ___BLANK___ names) {",
+            "    System.out.println(name);",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": [":", "in", "of", "from"],
+          "correct_option": ":",
+          "explanation": "Enhanced for loop uses ':' to iterate through collections."
+        },
+        {
+          "id": "java_408",
+          "difficulty": 2,
+          "goal": "Use a switch with default case.",
+          "code_lines": [
+            "switch (day) {",
+            "    case 1: System.out.println(\"Mon\"); break;",
+            "    ___BLANK___: System.out.println(\"Other\");",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["default", "case", "else", "finally"],
+          "correct_option": "default",
+          "explanation": "default handles cases not matched by any case."
+        },
+        {
+          "id": "java_409",
+          "difficulty": 3,
+          "goal": "Create a private class variable.",
+          "code_lines": [
+            "public class Person {",
+            "    ___BLANK___ String name;",
+            "    public Person(String n) { name = n; }",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["private", "public", "protected", "static"],
+          "correct_option": "private",
+          "explanation": "private restricts access to within the class only."
+        },
+        {
+          "id": "java_410",
+          "difficulty": 3,
+          "goal": "Call a superclass constructor.",
+          "code_lines": [
+            "class Child extends Parent {",
+            "    Child() {",
+            "        ___BLANK___();",
+            "    }",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["super", "this", "parent", "base"],
+          "correct_option": "super",
+          "explanation": "super() calls the parent class constructor."
+        }
+      ]
+    },
+    "arduino": {
+      "label": "Arduino",
+      "snippets": [
+        {
+          "id": "ard_401",
+          "difficulty": 1,
+          "goal": "Declare a constant for the LED pin.",
+          "code_lines": [
+            "const int LED = ___BLANK___;",
+            "pinMode(LED, OUTPUT);"
+          ],
+          "blank_line_index": 0,
+          "options": ["13", "8", "9", "10"],
+          "correct_option": "13",
+          "explanation": "Pin 13 is the built-in LED on most Arduino boards."
+        },
+        {
+          "id": "ard_402",
+          "difficulty": 1,
+          "goal": "Read a value from analog pin A1.",
+          "code_lines": [
+            "int reading = analogRead(___BLANK___);",
+            "Serial.println(reading);"
+          ],
+          "blank_line_index": 0,
+          "options": ["A1", "A0", "A2", "A3"],
+          "correct_option": "A1",
+          "explanation": "A1 is the second analog pin (0-indexed)."
+        },
+        {
+          "id": "ard_403",
+          "difficulty": 1,
+          "goal": "Toggle an LED state.",
+          "code_lines": [
+            "digitalWrite(13, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["!digitalRead(13)", "HIGH", "LOW", "OUTPUT"],
+          "correct_option": "!digitalRead(13)",
+          "explanation": "This toggles the LED by writing the opposite of the current state."
+        },
+        {
+          "id": "ard_404",
+          "difficulty": 1,
+          "goal": "Run code repeatedly.",
+          "code_lines": [
+            "void ___BLANK___() {",
+            "    digitalWrite(13, HIGH);",
+            "    delay(1000);",
+            "    digitalWrite(13, LOW);",
+            "    delay(1000);",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["loop", "setup", "main", "repeat"],
+          "correct_option": "loop",
+          "explanation": "loop() runs continuously after setup() completes."
+        },
+        {
+          "id": "ard_405",
+          "difficulty": 1,
+          "goal": "Include the servo library.",
+          "code_lines": [
+            "___BLANK___ <Servo.h>",
+            "Servo myServo;"
+          ],
+          "blank_line_index": 0,
+          "options": ["#include", "#define", "#ifdef", "import"],
+          "correct_option": "#include",
+          "explanation": "#include is used to include the Servo library."
+        },
+        {
+          "id": "ard_406",
+          "difficulty": 2,
+          "goal": "Add a delay between serial prints.",
+          "code_lines": [
+            "Serial.println(\"Hello\");",
+            "___BLANK___(1000);",
+            "Serial.println(\"World\");"
+          ],
+          "blank_line_index": 1,
+          "options": ["delay", "wait", "pause", "sleep"],
+          "correct_option": "delay",
+          "explanation": "delay(1000) pauses for 1 second between prints."
+        },
+        {
+          "id": "ard_407",
+          "difficulty": 2,
+          "goal": "Check if serial data is available.",
+          "code_lines": [
+            "if (Serial.___BLANK___() > 0) {",
+            "    byte data = Serial.read();",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["available", "ready", "hasData", "waiting"],
+          "correct_option": "available",
+          "explanation": "available() returns the number of bytes in the serial buffer."
+        },
+        {
+          "id": "ard_408",
+          "difficulty": 2,
+          "goal": "Map analog values to PWM range.",
+          "code_lines": [
+            "int val = analogRead(A0);",
+            "int pwm = map(val, 0, 1023, 0, ___BLANK___);",
+            "analogWrite(9, pwm);"
+          ],
+          "blank_line_index": 1,
+          "options": ["255", "1023", "512", "100"],
+          "correct_option": "255",
+          "explanation": "analogWrite uses 0-255, so map to that range."
+        },
+        {
+          "id": "ard_409",
+          "difficulty": 3,
+          "goal": "Use a for loop to blink 3 times.",
+          "code_lines": [
+            "for (int i = 0; i < 3; i++) {",
+            "    digitalWrite(13, HIGH);",
+            "    ___BLANK___(200);",
+            "    digitalWrite(13, LOW);",
+            "    delay(200);",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["delay", "wait", "pause", "sleep"],
+          "correct_option": "delay",
+          "explanation": "delay(200) keeps the LED on for 200ms."
+        },
+        {
+          "id": "ard_410",
+          "difficulty": 3,
+          "goal": "Set an interrupt to trigger on button press.",
+          "code_lines": [
+            "attachInterrupt(digitalPinToInterrupt(2), function, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["FALLING", "HIGH", "LOW", "OUTPUT"],
+          "correct_option": "FALLING",
+          "explanation": "FALLING triggers when the signal goes from HIGH to LOW."
+        }
+      ]
+    }
+  }
+}

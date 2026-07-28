@@ -1,0 +1,559 @@
+{
+  "categories": {
+    "python": {
+      "label": "Python",
+      "snippets": [
+        {
+          "id": "py_301",
+          "difficulty": 1,
+          "goal": "Convert a string to uppercase.",
+          "code_lines": [
+            "text = \"hello\"",
+            "print(text.___BLANK___())  # Outputs: HELLO"
+          ],
+          "blank_line_index": 1,
+          "options": ["upper", "uppercase", "toUpper", "capitalize"],
+          "correct_option": "upper",
+          "explanation": "upper() converts all characters to uppercase."
+        },
+        {
+          "id": "py_302",
+          "difficulty": 1,
+          "goal": "Check if a list is empty.",
+          "code_lines": [
+            "my_list = []",
+            "if ___BLANK___ my_list:",
+            "    print(\"List is empty\")"
+          ],
+          "blank_line_index": 1,
+          "options": ["not", "empty", "len", "is"],
+          "correct_option": "not",
+          "explanation": "An empty list is falsy, so 'not my_list' returns True."
+        },
+        {
+          "id": "py_303",
+          "difficulty": 1,
+          "goal": "Add 5 to variable x.",
+          "code_lines": [
+            "x = 10",
+            "x ___BLANK___ 5",
+            "print(x)  # Outputs: 15"
+          ],
+          "blank_line_index": 1,
+          "options": ["+=", "=", "++", "+"],
+          "correct_option": "+=",
+          "explanation": "+= adds the value to the variable and assigns it."
+        },
+        {
+          "id": "py_304",
+          "difficulty": 1,
+          "goal": "Print a message 3 times.",
+          "code_lines": [
+            "for i in range(___BLANK___):",
+            "    print(\"Hello\")"
+          ],
+          "blank_line_index": 0,
+          "options": ["3", "2", "4", "1"],
+          "correct_option": "3",
+          "explanation": "range(3) iterates 3 times (0,1,2)."
+        },
+        {
+          "id": "py_305",
+          "difficulty": 1,
+          "goal": "Check if x is greater than 5.",
+          "code_lines": [
+            "if x ___BLANK___ 5:",
+            "    print(\"x is large\")"
+          ],
+          "blank_line_index": 0,
+          "options": [">", "<", "==", "!="],
+          "correct_option": ">",
+          "explanation": "> checks if x is greater than 5."
+        },
+        {
+          "id": "py_306",
+          "difficulty": 1,
+          "goal": "Get the length of a string.",
+          "code_lines": [
+            "text = \"hello\"",
+            "print(___BLANK___(text))  # Outputs: 5"
+          ],
+          "blank_line_index": 1,
+          "options": ["len", "length", "size", "count"],
+          "correct_option": "len",
+          "explanation": "len() returns the length of the string."
+        },
+        {
+          "id": "py_307",
+          "difficulty": 1,
+          "goal": "Convert string to integer.",
+          "code_lines": [
+            "num_str = \"42\"",
+            "num = ___BLANK___(num_str)",
+            "print(num + 1)  # Outputs: 43"
+          ],
+          "blank_line_index": 1,
+          "options": ["int", "str", "float", "eval"],
+          "correct_option": "int",
+          "explanation": "int() converts a string to an integer."
+        },
+        {
+          "id": "py_308",
+          "difficulty": 2,
+          "goal": "Get the square root of a number.",
+          "code_lines": [
+            "import math",
+            "result = math.___BLANK___(16)  # Outputs: 4.0"
+          ],
+          "blank_line_index": 1,
+          "options": ["sqrt", "pow", "abs", "ceil"],
+          "correct_option": "sqrt",
+          "explanation": "math.sqrt() returns the square root."
+        },
+        {
+          "id": "py_309",
+          "difficulty": 2,
+          "goal": "Remove the last item from a list.",
+          "code_lines": [
+            "fruits = [\"apple\", \"banana\", \"cherry\"]",
+            "fruits.___BLANK___()",
+            "print(fruits)  # Outputs: ['apple', 'banana']"
+          ],
+          "blank_line_index": 1,
+          "options": ["pop", "remove", "delete", "clear"],
+          "correct_option": "pop",
+          "explanation": "pop() removes and returns the last item by default."
+        },
+        {
+          "id": "py_310",
+          "difficulty": 2,
+          "goal": "Define a function with a default parameter.",
+          "code_lines": [
+            "def greet(name ___BLANK___ \"World\"):",
+            "    print(f\"Hello {name}\")"
+          ],
+          "blank_line_index": 0,
+          "options": ["=", "==", ":=", "->"],
+          "correct_option": "=",
+          "explanation": "Use = to set a default parameter value."
+        }
+      ]
+    },
+    "cpp": {
+      "label": "C / C++",
+      "snippets": [
+        {
+          "id": "cpp_301",
+          "difficulty": 1,
+          "goal": "Print a floating point number.",
+          "code_lines": [
+            "float pi = 3.14159;",
+            "printf(\"%.2f\", ___BLANK___);  // Outputs: 3.14"
+          ],
+          "blank_line_index": 1,
+          "options": ["pi", "3.14159", "\"pi\"", "&pi"],
+          "correct_option": "pi",
+          "explanation": "Pass the float variable pi to printf."
+        },
+        {
+          "id": "cpp_302",
+          "difficulty": 1,
+          "goal": "Check if a number is even.",
+          "code_lines": [
+            "if (num % 2 ___BLANK___ 0) {",
+            "    printf(\"Even\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["==", "=", "!=", ">="],
+          "correct_option": "==",
+          "explanation": "== compares if the remainder equals 0."
+        },
+        {
+          "id": "cpp_303",
+          "difficulty": 1,
+          "goal": "Declare an array of 3 integers.",
+          "code_lines": [
+            "int numbers[___BLANK___] = {1, 2, 3};"
+          ],
+          "blank_line_index": 0,
+          "options": ["3", "2", "4", "5"],
+          "correct_option": "3",
+          "explanation": "The array size must be 3 to hold 3 elements."
+        },
+        {
+          "id": "cpp_304",
+          "difficulty": 1,
+          "goal": "Print a newline character.",
+          "code_lines": [
+            "printf(\"Hello___BLANK___World\");  // Outputs on two lines"
+          ],
+          "blank_line_index": 0,
+          "options": ["\\n", "/n", "\\r", "/r"],
+          "correct_option": "\\n",
+          "explanation": "\\n is the newline escape sequence."
+        },
+        {
+          "id": "cpp_305",
+          "difficulty": 1,
+          "goal": "Get the size of an int in bytes.",
+          "code_lines": [
+            "printf(\"%lu\", ___BLANK___(int));"
+          ],
+          "blank_line_index": 0,
+          "options": ["sizeof", "strlen", "size", "length"],
+          "correct_option": "sizeof",
+          "explanation": "sizeof(int) returns the size in bytes."
+        },
+        {
+          "id": "cpp_306",
+          "difficulty": 1,
+          "goal": "Print a character variable.",
+          "code_lines": [
+            "char letter = 'A';",
+            "printf(\"%c\", ___BLANK___);  // Outputs: A"
+          ],
+          "blank_line_index": 1,
+          "options": ["letter", "'A'", "&letter", "\"letter\""],
+          "correct_option": "letter",
+          "explanation": "Pass the char variable letter to printf."
+        },
+        {
+          "id": "cpp_307",
+          "difficulty": 2,
+          "goal": "Use a switch statement.",
+          "code_lines": [
+            "switch (x) {",
+            "    ___BLANK___ 1:",
+            "        printf(\"One\");",
+            "        break;",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["case", "default", "if", "else"],
+          "correct_option": "case",
+          "explanation": "case is used to specify a value to match in switch."
+        },
+        {
+          "id": "cpp_308",
+          "difficulty": 2,
+          "goal": "Create a reference to a variable.",
+          "code_lines": [
+            "int x = 5;",
+            "int ___BLANK___ ref = x;",
+            "ref = 10;  // Changes x to 10"
+          ],
+          "blank_line_index": 1,
+          "options": ["&", "*", "#", "@"],
+          "correct_option": "&",
+          "explanation": "& in declaration creates a reference to x."
+        },
+        {
+          "id": "cpp_309",
+          "difficulty": 2,
+          "goal": "Check if x is NOT greater than y.",
+          "code_lines": [
+            "if (___BLANK___(x > y)) {",
+            "    printf(\"x is not greater\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["!", "~", "-", "not"],
+          "correct_option": "!",
+          "explanation": "! is the logical NOT operator in C/C++."
+        },
+        {
+          "id": "cpp_310",
+          "difficulty": 3,
+          "goal": "Dynamically allocate memory for an int.",
+          "code_lines": [
+            "int* p = ___BLANK___ int;",
+            "*p = 42;",
+            "delete p;"
+          ],
+          "blank_line_index": 0,
+          "options": ["new", "malloc", "calloc", "alloc"],
+          "correct_option": "new",
+          "explanation": "new allocates memory and returns a pointer."
+        }
+      ]
+    },
+    "java": {
+      "label": "Java",
+      "snippets": [
+        {
+          "id": "java_301",
+          "difficulty": 1,
+          "goal": "Concatenate two strings.",
+          "code_lines": [
+            "String first = \"Hello\";",
+            "String second = \"World\";",
+            "String result = first ___BLANK___ second;"
+          ],
+          "blank_line_index": 2,
+          "options": ["+", ".", "&", ","],
+          "correct_option": "+",
+          "explanation": "+ concatenates strings in Java."
+        },
+        {
+          "id": "java_302",
+          "difficulty": 1,
+          "goal": "Compare two strings.",
+          "code_lines": [
+            "if (str1.___BLANK___(str2) == 0) {",
+            "    System.out.println(\"Equal\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["compareTo", "equals", "compare", "=="],
+          "correct_option": "compareTo",
+          "explanation": "compareTo() returns 0 if strings are equal."
+        },
+        {
+          "id": "java_303",
+          "difficulty": 1,
+          "goal": "Read input from the user.",
+          "code_lines": [
+            "Scanner sc = new Scanner(System.in);",
+            "String name = sc.___BLANK___();"
+          ],
+          "blank_line_index": 1,
+          "options": ["next", "nextLine", "nextString", "read"],
+          "correct_option": "nextLine",
+          "explanation": "nextLine() reads a full line of input."
+        },
+        {
+          "id": "java_304",
+          "difficulty": 1,
+          "goal": "Loop through an array.",
+          "code_lines": [
+            "int[] nums = {1, 2, 3};",
+            "for (int n ___BLANK___ nums) {",
+            "    System.out.println(n);",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": [":", "in", "of", "from"],
+          "correct_option": ":",
+          "explanation": "Enhanced for loop uses ':' to iterate through arrays."
+        },
+        {
+          "id": "java_305",
+          "difficulty": 1,
+          "goal": "Calculate the sum of two integers.",
+          "code_lines": [
+            "int a = 5, b = 7;",
+            "int sum = a ___BLANK___ b;",
+            "System.out.println(sum);"
+          ],
+          "blank_line_index": 1,
+          "options": ["+", "-", "*", "/"],
+          "correct_option": "+",
+          "explanation": "+ is the addition operator."
+        },
+        {
+          "id": "java_306",
+          "difficulty": 1,
+          "goal": "Get the length of a string.",
+          "code_lines": [
+            "String text = \"Hello\";",
+            "int length = text.___BLANK___();",
+            "System.out.println(length);  // Outputs: 5"
+          ],
+          "blank_line_index": 1,
+          "options": ["length", "size", "count", "getLength"],
+          "correct_option": "length",
+          "explanation": "length() returns the number of characters in the string."
+        },
+        {
+          "id": "java_307",
+          "difficulty": 2,
+          "goal": "Check if a string contains a substring.",
+          "code_lines": [
+            "String text = \"Hello World\";",
+            "if (text.___BLANK___(\"World\")) {",
+            "    System.out.println(\"Contains World\");",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["contains", "indexOf", "includes", "has"],
+          "correct_option": "contains",
+          "explanation": "contains() checks if the string contains the substring."
+        },
+        {
+          "id": "java_308",
+          "difficulty": 2,
+          "goal": "Create a constant variable.",
+          "code_lines": [
+            "___BLANK___ final int MAX = 100;"
+          ],
+          "blank_line_index": 0,
+          "options": ["static", "public", "private", "protected"],
+          "correct_option": "static",
+          "explanation": "static final creates a constant that belongs to the class."
+        },
+        {
+          "id": "java_309",
+          "difficulty": 2,
+          "goal": "Convert a string to an integer.",
+          "code_lines": [
+            "String numStr = \"123\";",
+            "int num = Integer.___BLANK___(numStr);"
+          ],
+          "blank_line_index": 1,
+          "options": ["parseInt", "valueOf", "toInt", "convert"],
+          "correct_option": "parseInt",
+          "explanation": "Integer.parseInt() converts a string to an int."
+        },
+        {
+          "id": "java_310",
+          "difficulty": 3,
+          "goal": "Call a method from a parent class.",
+          "code_lines": [
+            "class Child extends Parent {",
+            "    void display() {",
+            "        ___BLANK___.display();",
+            "    }",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["super", "this", "parent", "base"],
+          "correct_option": "super",
+          "explanation": "super refers to the parent class instance."
+        }
+      ]
+    },
+    "arduino": {
+      "label": "Arduino",
+      "snippets": [
+        {
+          "id": "ard_301",
+          "difficulty": 1,
+          "goal": "Read a digital value from pin 3.",
+          "code_lines": [
+            "int state = ___BLANK___(3);",
+            "Serial.println(state);"
+          ],
+          "blank_line_index": 0,
+          "options": ["digitalRead", "analogRead", "digitalWrite", "analogWrite"],
+          "correct_option": "digitalRead",
+          "explanation": "digitalRead() reads HIGH or LOW from the pin."
+        },
+        {
+          "id": "ard_302",
+          "difficulty": 1,
+          "goal": "Turn the built-in LED off.",
+          "code_lines": [
+            "digitalWrite(LED_BUILTIN, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["LOW", "HIGH", "OUTPUT", "INPUT"],
+          "correct_option": "LOW",
+          "explanation": "LOW sets the pin to 0V, turning the LED off."
+        },
+        {
+          "id": "ard_303",
+          "difficulty": 1,
+          "goal": "Set pin 13 as input.",
+          "code_lines": [
+            "pinMode(13, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["INPUT", "OUTPUT", "INPUT_PULLUP", "HIGH"],
+          "correct_option": "INPUT",
+          "explanation": "pinMode(13, INPUT) configures pin as input."
+        },
+        {
+          "id": "ard_304",
+          "difficulty": 1,
+          "goal": "Write HIGH to pin 8.",
+          "code_lines": [
+            "___BLANK___(8, HIGH);"
+          ],
+          "blank_line_index": 0,
+          "options": ["digitalWrite", "analogWrite", "digitalRead", "analogRead"],
+          "correct_option": "digitalWrite",
+          "explanation": "digitalWrite() sets the pin to HIGH or LOW."
+        },
+        {
+          "id": "ard_305",
+          "difficulty": 1,
+          "goal": "Wait for 200 milliseconds.",
+          "code_lines": [
+            "___BLANK___(200);"
+          ],
+          "blank_line_index": 0,
+          "options": ["delay", "wait", "pause", "sleep"],
+          "correct_option": "delay",
+          "explanation": "delay(200) pauses for 200ms."
+        },
+        {
+          "id": "ard_306",
+          "difficulty": 1,
+          "goal": "Initialize the serial communication.",
+          "code_lines": [
+            "___BLANK___(9600);",
+            "Serial.println(\"Serial ready\");"
+          ],
+          "blank_line_index": 0,
+          "options": ["Serial.begin", "Serial.start", "Serial.init", "beginSerial"],
+          "correct_option": "Serial.begin",
+          "explanation": "Serial.begin(9600) initializes serial communication at 9600 baud."
+        },
+        {
+          "id": "ard_307",
+          "difficulty": 2,
+          "goal": "Check if a push button is pressed.",
+          "code_lines": [
+            "if (digitalRead(2) ___BLANK___ HIGH) {",
+            "    Serial.println(\"Pressed\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["==", "=", "!=", ">="],
+          "correct_option": "==",
+          "explanation": "== checks if the read value equals HIGH."
+        },
+        {
+          "id": "ard_308",
+          "difficulty": 2,
+          "goal": "Read an analog value as a float.",
+          "code_lines": [
+            "float voltage = analogRead(A0) * 5.0 ___BLANK___ 1023.0;",
+            "Serial.println(voltage);"
+          ],
+          "blank_line_index": 0,
+          "options": ["/", "*", "+", "-"],
+          "correct_option": "/",
+          "explanation": "Divide to convert ADC reading to voltage (0-5V)."
+        },
+        {
+          "id": "ard_309",
+          "difficulty": 2,
+          "goal": "Attach an interrupt on pin 2.",
+          "code_lines": [
+            "attachInterrupt(digitalPinToInterrupt(2), function, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["RISING", "HIGH", "OUTPUT", "INPUT"],
+          "correct_option": "RISING",
+          "explanation": "RISING triggers interrupt on signal transition from LOW to HIGH."
+        },
+        {
+          "id": "ard_310",
+          "difficulty": 3,
+          "goal": "Read a character from serial.",
+          "code_lines": [
+            "if (Serial.available() > 0) {",
+            "    char c = Serial.___BLANK___();",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["read", "peek", "readString", "parseChar"],
+          "correct_option": "read",
+          "explanation": "read() reads the next byte of incoming serial data."
+        }
+      ]
+    }
+  }
+}

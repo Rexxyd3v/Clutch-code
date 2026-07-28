@@ -1,0 +1,602 @@
+{
+  "categories": {
+    "python": {
+      "label": "Python",
+      "snippets": [
+        {
+          "id": "py_501",
+          "difficulty": 1,
+          "goal": "Join two strings together.",
+          "code_lines": [
+            "greeting = \"Hello\"",
+            "name = \"World\"",
+            "message = greeting + \" \" ___BLANK___ name",
+            "print(message)  # Outputs: Hello World"
+          ],
+          "blank_line_index": 2,
+          "options": ["+", "-", "*", "/"],
+          "correct_option": "+",
+          "explanation": "+ concatenates strings in Python."
+        },
+        {
+          "id": "py_502",
+          "difficulty": 1,
+          "goal": "Check if two values are not equal.",
+          "code_lines": [
+            "if x ___BLANK___ y:",
+            "    print(\"Not equal\")"
+          ],
+          "blank_line_index": 0,
+          "options": ["!=", "==", ">", "<"],
+          "correct_option": "!=",
+          "explanation": "!= checks if values are not equal."
+        },
+        {
+          "id": "py_503",
+          "difficulty": 1,
+          "goal": "Create an empty list.",
+          "code_lines": [
+            "my_list = ___BLANK___",
+            "my_list.append(5)"
+          ],
+          "blank_line_index": 0,
+          "options": ["[]", "()", "{}", "<>"],
+          "correct_option": "[]",
+          "explanation": "[] creates an empty list."
+        },
+        {
+          "id": "py_504",
+          "difficulty": 1,
+          "goal": "Print a variable's value.",
+          "code_lines": [
+            "score = 95",
+            "___BLANK___(score)  # Outputs: 95"
+          ],
+          "blank_line_index": 1,
+          "options": ["print", "printf", "echo", "display"],
+          "correct_option": "print",
+          "explanation": "print() displays the value to the console."
+        },
+        {
+          "id": "py_505",
+          "difficulty": 1,
+          "goal": "Use a break statement in a loop.",
+          "code_lines": [
+            "for i in range(10):",
+            "    if i == 5:",
+            "        ___BLANK___",
+            "    print(i)  # Prints: 0 1 2 3 4"
+          ],
+          "blank_line_index": 2,
+          "options": ["break", "continue", "pass", "exit"],
+          "correct_option": "break",
+          "explanation": "break exits the loop prematurely."
+        },
+        {
+          "id": "py_506",
+          "difficulty": 2,
+          "goal": "Convert a list to a tuple.",
+          "code_lines": [
+            "my_list = [1, 2, 3]",
+            "my_tuple = ___BLANK___(my_list)",
+            "print(my_tuple)  # Outputs: (1, 2, 3)"
+          ],
+          "blank_line_index": 1,
+          "options": ["tuple", "list", "set", "dict"],
+          "correct_option": "tuple",
+          "explanation": "tuple() converts a list to a tuple."
+        },
+        {
+          "id": "py_507",
+          "difficulty": 2,
+          "goal": "Find the index of an element in a list.",
+          "code_lines": [
+            "fruits = [\"apple\", \"banana\", \"cherry\"]",
+            "pos = fruits.___BLANK___(\"banana\")",
+            "print(pos)  # Outputs: 1"
+          ],
+          "blank_line_index": 1,
+          "options": ["index", "find", "search", "locate"],
+          "correct_option": "index",
+          "explanation": "index() returns the position of the first occurrence."
+        },
+        {
+          "id": "py_508",
+          "difficulty": 2,
+          "goal": "Combine two dictionaries.",
+          "code_lines": [
+            "d1 = {\"a\": 1, \"b\": 2}",
+            "d2 = {\"c\": 3, \"d\": 4}",
+            "d1.___BLANK___(d2)",
+            "print(d1)  # Outputs: {'a': 1, 'b': 2, 'c': 3, 'd': 4}"
+          ],
+          "blank_line_index": 2,
+          "options": ["update", "merge", "extend", "combine"],
+          "correct_option": "update",
+          "explanation": "update() merges the second dictionary into the first."
+        },
+        {
+          "id": "py_509",
+          "difficulty": 3,
+          "goal": "Use the reduce function.",
+          "code_lines": [
+            "from functools import reduce",
+            "product = reduce(lambda x, y: x * y, [1, 2, 3, 4])",
+            "print(product)  # Outputs: 24"
+          ],
+          "blank_line_index": 0,
+          "options": ["reduce", "map", "filter", "sum"],
+          "correct_option": "reduce",
+          "explanation": "reduce applies the lambda cumulatively to the list elements."
+        },
+        {
+          "id": "py_510",
+          "difficulty": 3,
+          "goal": "Use a context manager.",
+          "code_lines": [
+            "___BLANK___ open('file.txt', 'w') as f:",
+            "    f.write('Hello')"
+          ],
+          "blank_line_index": 0,
+          "options": ["with", "using", "as", "context"],
+          "correct_option": "with",
+          "explanation": "with creates a context for automatically managing resources."
+        }
+      ]
+    },
+    "cpp": {
+      "label": "C / C++",
+      "snippets": [
+        {
+          "id": "cpp_501",
+          "difficulty": 1,
+          "goal": "Use a comma operator in a for loop.",
+          "code_lines": [
+            "for (int i = 0, j = 10; i < j; i++, j___BLANK___) {",
+            "    printf(\"%d %d\\n\", i, j);",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["--", "++", "+=", "-="],
+          "correct_option": "--",
+          "explanation": "-- decrements j each iteration, making the loop converge."
+        },
+        {
+          "id": "cpp_502",
+          "difficulty": 1,
+          "goal": "Calculate the product of two numbers.",
+          "code_lines": [
+            "int product = x ___BLANK___ y;",
+            "printf(\"%d\", product);"
+          ],
+          "blank_line_index": 0,
+          "options": ["*", "+", "-", "/"],
+          "correct_option": "*",
+          "explanation": "* is the multiplication operator."
+        },
+        {
+          "id": "cpp_503",
+          "difficulty": 1,
+          "goal": "Check if a value is zero.",
+          "code_lines": [
+            "if (x ___BLANK___ 0) {",
+            "    printf(\"Zero\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["==", "=", "!=", ">="],
+          "correct_option": "==",
+          "explanation": "== compares if x equals 0."
+        },
+        {
+          "id": "cpp_504",
+          "difficulty": 1,
+          "goal": "Print a long integer.",
+          "code_lines": [
+            "long num = 1234567890L;",
+            "printf(\"%___BLANK___\", num);"
+          ],
+          "blank_line_index": 1,
+          "options": ["ld", "d", "f", "c"],
+          "correct_option": "ld",
+          "explanation": "%ld is the format specifier for long integers."
+        },
+        {
+          "id": "cpp_505",
+          "difficulty": 1,
+          "goal": "Use the continue statement.",
+          "code_lines": [
+            "for (int i = 0; i < 5; i++) {",
+            "    if (i == 2) ___BLANK___;",
+            "    printf(\"%d\", i);  // Prints: 0 1 3 4",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["continue", "break", "return", "exit"],
+          "correct_option": "continue",
+          "explanation": "continue skips the rest of the current loop iteration."
+        },
+        {
+          "id": "cpp_506",
+          "difficulty": 2,
+          "goal": "Use a static variable inside a function.",
+          "code_lines": [
+            "void counter() {",
+            "    ___BLANK___ int count = 0;",
+            "    count++;",
+            "    printf(\"%d\", count);",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["static", "const", "extern", "volatile"],
+          "correct_option": "static",
+          "explanation": "static retains the variable's value between function calls."
+        },
+        {
+          "id": "cpp_507",
+          "difficulty": 2,
+          "goal": "Copy a string.",
+          "code_lines": [
+            "char src[] = \"Hello\";",
+            "char dest[10];",
+            "___BLANK___(dest, src);",
+            "printf(\"%s\", dest);"
+          ],
+          "blank_line_index": 2,
+          "options": ["strcpy", "strlen", "strcmp", "strcat"],
+          "correct_option": "strcpy",
+          "explanation": "strcpy() copies the source string to the destination."
+        },
+        {
+          "id": "cpp_508",
+          "difficulty": 2,
+          "goal": "Use an enum.",
+          "code_lines": [
+            "___BLANK___ Colors {RED, GREEN, BLUE};",
+            "enum Colors selected = GREEN;"
+          ],
+          "blank_line_index": 0,
+          "options": ["enum", "struct", "class", "typedef"],
+          "correct_option": "enum",
+          "explanation": "enum defines a set of named integer constants."
+        },
+        {
+          "id": "cpp_509",
+          "difficulty": 3,
+          "goal": "Use function overloading.",
+          "code_lines": [
+            "int add(int a, int b) { return a + b; }",
+            "double add(double a, double b) { return a + b; }",
+            "printf(\"%d\", add(5, 3));  // Uses the ___BLANK___ version"
+          ],
+          "blank_line_index": 2,
+          "options": ["int", "double", "float", "char"],
+          "correct_option": "int",
+          "explanation": "The int version is called because the arguments are integers."
+        },
+        {
+          "id": "cpp_510",
+          "difficulty": 3,
+          "goal": "Use the ternary operator.",
+          "code_lines": [
+            "int max = (a > b) ___BLANK___ a : b;",
+            "printf(\"%d\", max);"
+          ],
+          "blank_line_index": 0,
+          "options": ["?", ":", "=", "!"],
+          "correct_option": "?",
+          "explanation": "The ternary operator uses ? to create a conditional expression."
+        }
+      ]
+    },
+    "java": {
+      "label": "Java",
+      "snippets": [
+        {
+          "id": "java_501",
+          "difficulty": 1,
+          "goal": "Print a boolean value.",
+          "code_lines": [
+            "boolean flag = true;",
+            "System.out.___BLANK___(flag);"
+          ],
+          "blank_line_index": 1,
+          "options": ["println", "print", "printf", "write"],
+          "correct_option": "println",
+          "explanation": "println() prints the boolean and adds a newline."
+        },
+        {
+          "id": "java_502",
+          "difficulty": 1,
+          "goal": "Multiply two integers.",
+          "code_lines": [
+            "int result = 4 ___BLANK___ 5;",
+            "System.out.println(result);  // Outputs: 20"
+          ],
+          "blank_line_index": 0,
+          "options": ["*", "+", "-", "/"],
+          "correct_option": "*",
+          "explanation": "* is the multiplication operator in Java."
+        },
+        {
+          "id": "java_503",
+          "difficulty": 1,
+          "goal": "Check if a number is negative.",
+          "code_lines": [
+            "if (num ___BLANK___ 0) {",
+            "    System.out.println(\"Negative\");",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["<", ">", "==", "!="],
+          "correct_option": "<",
+          "explanation": "< checks if num is less than 0 (negative)."
+        },
+        {
+          "id": "java_504",
+          "difficulty": 1,
+          "goal": "Create a simple class.",
+          "code_lines": [
+            "___BLANK___ Dog {",
+            "    String name;",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["class", "public", "abstract", "final"],
+          "correct_option": "class",
+          "explanation": "class defines a new class in Java."
+        },
+        {
+          "id": "java_505",
+          "difficulty": 1,
+          "goal": "Use a while loop.",
+          "code_lines": [
+            "int i = 0;",
+            "___BLANK___ (i < 3) {",
+            "    System.out.println(i);",
+            "    i++;",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["while", "for", "do", "if"],
+          "correct_option": "while",
+          "explanation": "while creates a loop that runs while the condition is true."
+        },
+        {
+          "id": "java_506",
+          "difficulty": 2,
+          "goal": "Remove whitespace from a string.",
+          "code_lines": [
+            "String text = \"  Hello  \";",
+            "String trimmed = text.___BLANK___();",
+            "System.out.println(trimmed);  // Outputs: Hello"
+          ],
+          "blank_line_index": 1,
+          "options": ["trim", "strip", "remove", "clean"],
+          "correct_option": "trim",
+          "explanation": "trim() removes leading and trailing whitespace."
+        },
+        {
+          "id": "java_507",
+          "difficulty": 2,
+          "goal": "Use a do-while loop.",
+          "code_lines": [
+            "int i = 0;",
+            "___BLANK___ {",
+            "    System.out.println(i);",
+            "    i++;",
+            "} while (i < 3);"
+          ],
+          "blank_line_index": 1,
+          "options": ["do", "while", "for", "loop"],
+          "correct_option": "do",
+          "explanation": "do-while executes the block at least once before checking the condition."
+        },
+        {
+          "id": "java_508",
+          "difficulty": 2,
+          "goal": "Use the instanceof operator.",
+          "code_lines": [
+            "Object obj = \"Hello\";",
+            "if (obj ___BLANK___ String) {",
+            "    System.out.println(\"Is a String\");",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["instanceof", "is", "type", "classof"],
+          "correct_option": "instanceof",
+          "explanation": "instanceof checks if an object is an instance of a particular class."
+        },
+        {
+          "id": "java_509",
+          "difficulty": 3,
+          "goal": "Use a static method.",
+          "code_lines": [
+            "public class MathUtils {",
+            "    public ___BLANK___ int add(int a, int b) {",
+            "        return a + b;",
+            "    }",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["static", "public", "private", "final"],
+          "correct_option": "static",
+          "explanation": "static methods belong to the class rather than instances."
+        },
+        {
+          "id": "java_510",
+          "difficulty": 3,
+          "goal": "Use an abstract class.",
+          "code_lines": [
+            "___BLANK___ class Animal {",
+            "    abstract void makeSound();",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["abstract", "public", "final", "interface"],
+          "correct_option": "abstract",
+          "explanation": "abstract classes cannot be instantiated and may contain abstract methods."
+        }
+      ]
+    },
+    "arduino": {
+      "label": "Arduino",
+      "snippets": [
+        {
+          "id": "ard_501",
+          "difficulty": 1,
+          "goal": "Configure pin as input with pullup.",
+          "code_lines": [
+            "pinMode(2, ___BLANK___);"
+          ],
+          "blank_line_index": 0,
+          "options": ["INPUT_PULLUP", "INPUT", "OUTPUT", "HIGH"],
+          "correct_option": "INPUT_PULLUP",
+          "explanation": "INPUT_PULLUP enables the internal pull-up resistor on the pin."
+        },
+        {
+          "id": "ard_502",
+          "difficulty": 1,
+          "goal": "Read a byte from Serial.",
+          "code_lines": [
+            "if (Serial.available() > 0) {",
+            "    byte b = Serial.___BLANK___();",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["read", "peek", "readString", "available"],
+          "correct_option": "read",
+          "explanation": "read() reads the next byte of incoming serial data."
+        },
+        {
+          "id": "ard_503",
+          "difficulty": 1,
+          "goal": "Use the Arduino setup function.",
+          "code_lines": [
+            "void ___BLANK___() {",
+            "    Serial.begin(9600);",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["setup", "loop", "init", "start"],
+          "correct_option": "setup",
+          "explanation": "setup() runs once when the Arduino starts."
+        },
+        {
+          "id": "ard_504",
+          "difficulty": 1,
+          "goal": "Toggle the built-in LED.",
+          "code_lines": [
+            "void loop() {",
+            "    digitalWrite(LED_BUILTIN, ___BLANK___);",
+            "    delay(500);",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["HIGH", "LOW", "OUTPUT", "INPUT"],
+          "correct_option": "HIGH",
+          "explanation": "HIGH turns the LED on; LOW would turn it off."
+        },
+        {
+          "id": "ard_505",
+          "difficulty": 1,
+          "goal": "Define a global variable.",
+          "code_lines": [
+            "___BLANK___ int counter = 0;",
+            "void loop() {",
+            "    counter++;",
+            "}"
+          ],
+          "blank_line_index": 0,
+          "options": ["volatile", "const", "static", "extern"],
+          "correct_option": "volatile",
+          "explanation": "volatile indicates the variable may change unexpectedly (e.g., in ISR)."
+        },
+        {
+          "id": "ard_506",
+          "difficulty": 2,
+          "goal": "Use a do-while loop.",
+          "code_lines": [
+            "int i = 0;",
+            "do {",
+            "    digitalWrite(13, HIGH);",
+            "    delay(100);",
+            "    digitalWrite(13, LOW);",
+            "    i++;",
+            "} ___BLANK___ (i < 5);"
+          ],
+          "blank_line_index": 5,
+          "options": ["while", "until", "for", "if"],
+          "correct_option": "while",
+          "explanation": "do-while uses 'while' to check the condition after the block."
+        },
+        {
+          "id": "ard_507",
+          "difficulty": 2,
+          "goal": "Attach a servo and move it.",
+          "code_lines": [
+            "#include <Servo.h>",
+            "Servo myservo;",
+            "void setup() {",
+            "    myservo.___BLANK___(9);",
+            "    myservo.write(90);",
+            "}"
+          ],
+          "blank_line_index": 3,
+          "options": ["attach", "write", "read", "move"],
+          "correct_option": "attach",
+          "explanation": "attach() connects the servo object to a specific pin."
+        },
+        {
+          "id": "ard_508",
+          "difficulty": 2,
+          "goal": "Use an array to store readings.",
+          "code_lines": [
+            "int readings[5] = {10, 20, 30, 40, 50};",
+            "for (int i = 0; i < 5; i++) {",
+            "    Serial.println(readings[___BLANK___]);",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["i", "0", "5", "1"],
+          "correct_option": "i",
+          "explanation": "i is used as the index to access each array element."
+        },
+        {
+          "id": "ard_509",
+          "difficulty": 3,
+          "goal": "Check if a button is pressed with debouncing.",
+          "code_lines": [
+            "if (digitalRead(2) == LOW) {",
+            "    ___BLANK___(50);",
+            "    if (digitalRead(2) == LOW) {",
+            "        Serial.println(\"Pressed\");",
+            "    }",
+            "}"
+          ],
+          "blank_line_index": 1,
+          "options": ["delay", "wait", "pause", "sleep"],
+          "correct_option": "delay",
+          "explanation": "delay(50) is a simple software debounce technique."
+        },
+        {
+          "id": "ard_510",
+          "difficulty": 3,
+          "goal": "Write to EEPROM memory.",
+          "code_lines": [
+            "#include <EEPROM.h>",
+            "void setup() {",
+            "    EEPROM.___BLANK___(0, 42);",
+            "    int val = EEPROM.read(0);",
+            "    Serial.println(val);  // Outputs: 42",
+            "}"
+          ],
+          "blank_line_index": 2,
+          "options": ["write", "put", "update", "set"],
+          "correct_option": "write",
+          "explanation": "EEPROM.write(address, value) stores a byte in EEPROM."
+        }
+      ]
+    }
+  }
+}
