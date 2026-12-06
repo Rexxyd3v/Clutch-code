@@ -48,7 +48,8 @@ class HandTracker:
         try:
             import cv2
             self._cv2 = cv2
-        except Exception:
+        except Exception as e:
+            print(f"[WARN] OpenCV load failed: {e}")
             return
         self._init_mediapipe()
         if self.hands is not None and not self._closing:
@@ -58,7 +59,8 @@ class HandTracker:
     def _init_mediapipe(self):
         try:
             import mediapipe as mp
-        except Exception:
+        except Exception as e:
+            print(f"[WARN] MediaPipe load failed: {e}")
             self.hands = None
             return
         if not hasattr(mp, "solutions") or not hasattr(mp.solutions, "hands"):

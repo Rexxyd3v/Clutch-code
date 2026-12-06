@@ -1,27 +1,21 @@
 # -*- mode: python ; coding: utf-8 -*-
-import os
-import mediapipe as _mp
+from PyInstaller.utils.hooks import collect_all
 
-_mp_dir = os.path.dirname(_mp.__file__)
-_mp_hand_datas = [
-    (os.path.join(_mp_dir, "modules", "hand_landmark"), os.path.join("mediapipe", "modules", "hand_landmark")),
-    (os.path.join(_mp_dir, "modules", "palm_detection"), os.path.join("mediapipe", "modules", "palm_detection")),
-]
+mp_datas, mp_binaries, mp_hiddenimports = collect_all("mediapipe")
 
 a = Analysis(
     ["main.py"],
     pathex=["."],
-    binaries=[],
+    binaries=mp_binaries,
     datas=[
         ("assets", "assets"),
         ("data", "data"),
-    ] + _mp_hand_datas,
-    hiddenimports=[
+    ] + mp_datas,
+    hiddenimports=mp_hiddenimports + [
         "cv2",
         "pygame",
         "numpy",
-        "mediapipe.python._framework_bindings",
-        "mediapipe.python.solutions.hands",
+        "google.protobuf",
     ],
     hookspath=[],
     hooksconfig={},
@@ -29,13 +23,9 @@ a = Analysis(
     excludes=[
         "tkinter",
         "_tkinter",
-        "matplotlib",
-        "scipy",
-        "pandas",
         "torch",
         "IPython",
         "pytest",
-        "PIL",
         "pydoc",
     ],
     noarchive=False,
