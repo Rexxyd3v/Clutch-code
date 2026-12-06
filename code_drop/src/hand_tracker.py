@@ -3,7 +3,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 from collections import deque
-from typing import Optional, Tuple
+from typing import Any, Optional, Tuple
 
 from config import (
     CAMERA_ID,
@@ -23,9 +23,10 @@ class HandTracker:
 
     def __init__(self):
         self.cap: Optional[cv2.VideoCapture] = None
-        self.hands: Optional[mp.solutions.hands.Hands] = None
+        self.hands: Optional[Any] = None
         self._init_mediapipe()
-        self._init_camera()
+        if self.hands is not None:
+            self._init_camera()
 
         # Smoothing: moving average buffer + exponential smooth
         self._buffer: deque = deque(maxlen=SMOOTHING_FRAMES)
@@ -36,8 +37,13 @@ class HandTracker:
         self.cursor_x: float = WINDOW_WIDTH / 2
         self.cursor_y: float = WINDOW_HEIGHT / 2
         self.is_grabbing: bool = False
+        self.hand_detected: bool = False
 
     def _init_mediapipe(self):
+        if not hasattr(mp, "solutions") or not hasattr(mp.solutions, "hands"):
+            print("[WARN] mediapipe.solutions.hands unavailable — running with mouse/keyboard fallback.")
+            self.hands = None
+            return
         self.hands = mp.solutions.hands.Hands(
             static_image_mode=False,
             max_num_hands=1,
@@ -85,7 +91,7 @@ class HandTracker:
 
     def update(self) -> Tuple[float, float, bool]:
         """Process one camera frame. Returns (cursor_x, cursor_y, is_grabbing)."""
-        if self.cap is None:
+        if self.cap is None or self.hands is None:
             return (self.cursor_x, self.cursor_y, self.is_grabbing)
 
         success, frame = self.cap.read()
@@ -98,6 +104,7 @@ class HandTracker:
         results = self.hands.process(rgb)
 
         if results.multi_hand_landmarks:
+            self.hand_detected = True
             landmarks = results.multi_hand_landmarks[0]
             self.is_grabbing = self._is_fist(landmarks)
 
@@ -117,6 +124,7 @@ class HandTracker:
             self.cursor_x = int(self._smooth_x)
             self.cursor_y = int(self._smooth_y)
         else:
+            self.hand_detected = False
             self.is_grabbing = False
 
         return (self.cursor_x, self.cursor_y, self.is_grabbing)

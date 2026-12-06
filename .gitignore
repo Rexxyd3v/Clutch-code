@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+code_drop/build/
+code_drop/dist/
+code_drop/data/highscores.json

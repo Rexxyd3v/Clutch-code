@@ -47,7 +47,7 @@ LOGO_GLOW_BASE_ALPHA = 80           # alpha for glow ring
 LOGO_PULSE_ALPHA_RANGE = 30         # +/- alpha fluctuation
 
 # ── Title ──
-TITLE_TEXT = "GRAYBOTS"
+TITLE_TEXT = "CLUTCH DROP"
 TITLE_FONT_SIZE = 82
 TITLE_LETTER_SPACING = 8            # extra pixels between letters
 TITLE_GLOW_COLOR = (0, 180, 255)

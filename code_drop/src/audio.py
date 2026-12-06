@@ -1,8 +1,9 @@
 
 import os
 import pygame
+from src.data_paths import get_bundled_root
 
-SFX_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets", "sfx")
+SFX_DIR = os.path.join(get_bundled_root(), "assets", "sfx")
 
 
 class Audio:
@@ -17,12 +18,14 @@ class Audio:
         self._load("grab")
 
     def _load(self, name: str):
-        path = os.path.join(SFX_DIR, f"{name}.wav")
-        if os.path.isfile(path):
-            try:
-                self.sounds[name] = pygame.mixer.Sound(path)
-            except Exception:
-                pass  # file exists but is invalid/corrupt
+        for ext in (".wav", ".mp3", ".ogg"):
+            path = os.path.join(SFX_DIR, f"{name}{ext}")
+            if os.path.isfile(path):
+                try:
+                    self.sounds[name] = pygame.mixer.Sound(path)
+                    return
+                except Exception:
+                    pass  # file exists but is invalid/corrupt
 
     def play(self, name: str):
         sound = self.sounds.get(name)

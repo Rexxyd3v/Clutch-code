@@ -1,0 +1,729 @@
+{
+  "categories": {
+    "math": {
+      "label": "Math",
+      "snippets": [
+        {
+          "id": "math_01",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is the value of 12 x 8 + 4?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["100", "96", "104", "92"],
+          "correct_option": "100",
+          "explanation": "12 x 8 = 96, plus 4 equals 100."
+        },
+        {
+          "id": "math_02",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is the square root of 144?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["12", "11", "13", "14"],
+          "correct_option": "12",
+          "explanation": "12 x 12 = 144."
+        },
+        {
+          "id": "math_03",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "How many degrees are in the interior angles of a triangle?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["180", "90", "360", "270"],
+          "correct_option": "180",
+          "explanation": "The sum of interior angles of any triangle is 180 degrees."
+        },
+        {
+          "id": "math_04",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is the only even prime number?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["2", "0", "4", "6"],
+          "correct_option": "2",
+          "explanation": "2 is only divisible by 1 and itself."
+        },
+        {
+          "id": "math_05",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "Solve for x: 3x - 7 = 14",
+            "",
+            "x = ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["7", "5", "6", "9"],
+          "correct_option": "7",
+          "explanation": "3x = 21, so x = 7."
+        },
+        {
+          "id": "math_06",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is 15% of 200?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["30", "25", "35", "20"],
+          "correct_option": "30",
+          "explanation": "0.15 x 200 = 30."
+        },
+        {
+          "id": "math_07",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is the value of 2 raised to the 5th power (2^5)?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["32", "16", "64", "25"],
+          "correct_option": "32",
+          "explanation": "2 x 2 x 2 x 2 x 2 = 32."
+        },
+        {
+          "id": "math_08",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "How many sides does a regular hexagon have?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["6", "5", "7", "8"],
+          "correct_option": "6",
+          "explanation": "A hexagon has 6 sides."
+        },
+        {
+          "id": "math_09",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is the perimeter of a square with side length 9?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["36", "81", "18", "27"],
+          "correct_option": "36",
+          "explanation": "Perimeter of a square = 4 x 9 = 36."
+        },
+        {
+          "id": "math_10",
+          "difficulty": 1,
+          "goal": "Math Trivia",
+          "code_lines": [
+            "What is the Roman numeral for 50?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["L", "V", "X", "C"],
+          "correct_option": "L",
+          "explanation": "In Roman numerals, L represents 50."
+        }
+      ]
+    },
+    "coding": {
+      "label": "Coding Languages",
+      "snippets": [
+        {
+          "id": "code_t01",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which language uses 'def' to declare a function?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Python", "Java", "C++", "HTML"],
+          "correct_option": "Python",
+          "explanation": "Python defines functions with the 'def' keyword."
+        },
+        {
+          "id": "code_t02",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which language primarily runs in web browsers for interactivity?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["JavaScript", "SQL", "C", "Assembly"],
+          "correct_option": "JavaScript",
+          "explanation": "JavaScript is the standard scripting language of the web."
+        },
+        {
+          "id": "code_t03",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "What does HTML stand for?",
+            "",
+            "HyperText ___BLANK___ Language"
+          ],
+          "blank_line_index": 2,
+          "options": ["Markup", "Machine", "Memory", "Module"],
+          "correct_option": "Markup",
+          "explanation": "HTML stands for HyperText Markup Language."
+        },
+        {
+          "id": "code_t04",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which symbol starts a single-line comment in C++ and Java?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["//", "#", "--", "/*"],
+          "correct_option": "//",
+          "explanation": "C++ and Java use // for single-line comments."
+        },
+        {
+          "id": "code_t05",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which language is known for 'Write Once, Run Anywhere' (JVM)?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Java", "PHP", "Bash", "CSS"],
+          "correct_option": "Java",
+          "explanation": "Java compiles to bytecode executed on the JVM."
+        },
+        {
+          "id": "code_t06",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which language is used to style web pages (colors, layouts)?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["CSS", "SQL", "Python", "C"],
+          "correct_option": "CSS",
+          "explanation": "CSS stands for Cascading Style Sheets."
+        },
+        {
+          "id": "code_t07",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which language is used to query relational databases?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["SQL", "HTML", "Swift", "Rust"],
+          "correct_option": "SQL",
+          "explanation": "SQL (Structured Query Language) is used for databases."
+        },
+        {
+          "id": "code_t08",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which language is Arduino sketch syntax based on?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["C++", "Ruby", "PHP", "Go"],
+          "correct_option": "C++",
+          "explanation": "Arduino sketches are compiled as C/C++."
+        },
+        {
+          "id": "code_t09",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "In Python, which keyword is used to import a module?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["import", "include", "using", "require"],
+          "correct_option": "import",
+          "explanation": "Python uses 'import' to load modules."
+        },
+        {
+          "id": "code_t10",
+          "difficulty": 1,
+          "goal": "Coding Languages",
+          "code_lines": [
+            "Which data structure uses LIFO (Last In, First Out)?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Stack", "Queue", "Tree", "Graph"],
+          "correct_option": "Stack",
+          "explanation": "A Stack follows Last In, First Out."
+        }
+      ]
+    },
+    "tup": {
+      "label": "About TUP",
+      "snippets": [
+        {
+          "id": "tup_01",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "What does TUP stand for?",
+            "Technological ___BLANK___ of the Philippines",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["University", "Union", "Unit", "Academy"],
+          "correct_option": "University",
+          "explanation": "TUP is the Technological University of the Philippines."
+        },
+        {
+          "id": "tup_02",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "Where is the main campus of TUP located?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Manila", "Cebu", "Davao", "Baguio"],
+          "correct_option": "Manila",
+          "explanation": "TUP Manila (Ayala Blvd., Ermita) is the main campus."
+        },
+        {
+          "id": "tup_03",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "What are the official school colors of TUP?",
+            "",
+            "___BLANK___ & White"
+          ],
+          "blank_line_index": 2,
+          "options": ["Crimson", "Green", "Blue", "Violet"],
+          "correct_option": "Crimson",
+          "explanation": "TUP's official colors are Crimson (Red) and White."
+        },
+        {
+          "id": "tup_04",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "What was TUP originally founded as in 1901?",
+            "Manila ___BLANK___ School",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["Trade", "Science", "Normal", "Arts"],
+          "correct_option": "Trade",
+          "explanation": "TUP began as the Manila Trade School (MTS) in 1901."
+        },
+        {
+          "id": "tup_05",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "Which campus is NOT a TUP satellite campus?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Baguio", "Taguig", "Cavite", "Visayas"],
+          "correct_option": "Baguio",
+          "explanation": "TUP has campuses in Manila, Taguig, Cavite, and Visayas."
+        },
+        {
+          "id": "tup_06",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "What street is TUP Manila's main entrance located on?",
+            "",
+            "___BLANK___ Boulevard"
+          ],
+          "blank_line_index": 2,
+          "options": ["Ayala", "Taft", "España", "Katipunan"],
+          "correct_option": "Ayala",
+          "explanation": "TUP Manila is located at Ayala Blvd., Ermita, Manila."
+        },
+        {
+          "id": "tup_07",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "Which college at TUP focuses on Computer Studies & IT?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["COS", "CLA", "CAFA", "CIE"],
+          "correct_option": "COS",
+          "explanation": "College of Science (COS) houses CS, IS, and IT programs at TUP Manila."
+        },
+        {
+          "id": "tup_08",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "What is the official student publication of TUP Manila?",
+            "",
+            "The ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Artisan", "Guidon", "Torch", "Varsitarian"],
+          "correct_option": "Artisan",
+          "explanation": "The Philippine Artisan is TUP Manila's official student publication."
+        },
+        {
+          "id": "tup_09",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "In what year did TUP become a university (PD 1518)?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["1978", "1901", "1959", "1995"],
+          "correct_option": "1978",
+          "explanation": "Presidential Decree No. 1518 in 1978 converted PCAT into TUP."
+        },
+        {
+          "id": "tup_10",
+          "difficulty": 1,
+          "goal": "About TUP",
+          "code_lines": [
+            "What is the moniker/mascot of TUP varsity teams?",
+            "",
+            "TUP ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Grayhawks", "Tigers", "Eagles", "Bulldogs"],
+          "correct_option": "Grayhawks",
+          "explanation": "TUP's varsity teams are known as the Grayhawks."
+        }
+      ]
+    },
+    "science": {
+      "label": "Science",
+      "snippets": [
+        {
+          "id": "sci_01",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "What is the chemical symbol for Water?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["H2O", "CO2", "O2", "NaCl"],
+          "correct_option": "H2O",
+          "explanation": "Water consists of two hydrogen atoms and one oxygen atom."
+        },
+        {
+          "id": "sci_02",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "Which planet is known as the Red Planet?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Mars", "Venus", "Jupiter", "Mercury"],
+          "correct_option": "Mars",
+          "explanation": "Iron oxide on its surface gives Mars a reddish color."
+        },
+        {
+          "id": "sci_03",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "What gas do plants absorb from the atmosphere for photosynthesis?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Carbon Dioxide", "Oxygen", "Nitrogen", "Helium"],
+          "correct_option": "Carbon Dioxide",
+          "explanation": "Plants take in CO2 and release oxygen during photosynthesis."
+        },
+        {
+          "id": "sci_04",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "What is the powerhouse organelle of a eukaryotic cell?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Mitochondria", "Nucleus", "Ribosome", "Golgi"],
+          "correct_option": "Mitochondria",
+          "explanation": "Mitochondria generate most of the cell's ATP energy."
+        },
+        {
+          "id": "sci_05",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "What is the boiling point of water at sea level (Celsius)?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["100°C", "90°C", "80°C", "120°C"],
+          "correct_option": "100°C",
+          "explanation": "Pure water boils at 100 degrees Celsius at 1 atm."
+        },
+        {
+          "id": "sci_06",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "Which subatomic particle carries a negative electric charge?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Electron", "Proton", "Neutron", "Photon"],
+          "correct_option": "Electron",
+          "explanation": "Electrons are negatively charged; protons are positive."
+        },
+        {
+          "id": "sci_07",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "What is the hardest naturally occurring mineral on Earth?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Diamond", "Quartz", "Topaz", "Gold"],
+          "correct_option": "Diamond",
+          "explanation": "Diamond ranks 10 on the Mohs hardness scale."
+        },
+        {
+          "id": "sci_08",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "Which force keeps planets in orbit around the Sun?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Gravity", "Magnetism", "Friction", "Tension"],
+          "correct_option": "Gravity",
+          "explanation": "Gravitational attraction keeps planets in orbit."
+        },
+        {
+          "id": "sci_09",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "What is the chemical symbol for Gold?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Au", "Ag", "Gd", "Go"],
+          "correct_option": "Au",
+          "explanation": "Au comes from the Latin word 'aurum'."
+        },
+        {
+          "id": "sci_10",
+          "difficulty": 1,
+          "goal": "Science Trivia",
+          "code_lines": [
+            "How many bones are in the adult human body?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["206", "198", "212", "250"],
+          "correct_option": "206",
+          "explanation": "An adult human skeleton has 206 bones."
+        }
+      ]
+    },
+    "english": {
+      "label": "English",
+      "snippets": [
+        {
+          "id": "eng_01",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Choose the correct form:",
+            "She ___BLANK___ to school every day.",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["goes", "go", "going", "gone"],
+          "correct_option": "goes",
+          "explanation": "Third-person singular present tense takes 'goes'."
+        },
+        {
+          "id": "eng_02",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "What is a word that has the opposite meaning of another word?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Antonym", "Synonym", "Homonym", "Acronym"],
+          "correct_option": "Antonym",
+          "explanation": "An antonym means the opposite; a synonym means the same."
+        },
+        {
+          "id": "eng_03",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Complete the sentence:",
+            "They ___BLANK___ watching a movie when I called.",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["were", "was", "is", "has"],
+          "correct_option": "were",
+          "explanation": "Plural subject 'They' uses 'were'."
+        },
+        {
+          "id": "eng_04",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Which part of speech describes a noun or pronoun?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Adjective", "Verb", "Adverb", "Preposition"],
+          "correct_option": "Adjective",
+          "explanation": "An adjective modifies a noun or pronoun."
+        },
+        {
+          "id": "eng_05",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Choose the correct spelling:",
+            "It is ___BLANK___ to double-check your code.",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["necessary", "neccessary", "necesary", "neccesary"],
+          "correct_option": "necessary",
+          "explanation": "'Necessary' has one 'c' and two 's's."
+        },
+        {
+          "id": "eng_06",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "What punctuation mark ends a direct question?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Question mark", "Period", "Comma", "Semicolon"],
+          "correct_option": "Question mark",
+          "explanation": "Direct questions end with a question mark (?)."
+        },
+        {
+          "id": "eng_07",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Fill in the blank:",
+            "Neither the teacher nor the students ___BLANK___ ready.",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["were", "was", "is", "am"],
+          "correct_option": "were",
+          "explanation": "With 'neither/nor', the verb agrees with the closer subject ('students')."
+        },
+        {
+          "id": "eng_08",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Which word is a synonym for 'brief'?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Concise", "Lengthy", "Endless", "Verbose"],
+          "correct_option": "Concise",
+          "explanation": "'Concise' means short and to the point, like 'brief'."
+        },
+        {
+          "id": "eng_09",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "Choose the correct article:",
+            "She bought ___BLANK___ umbrella before it rained.",
+            ""
+          ],
+          "blank_line_index": 1,
+          "options": ["an", "a", "the", "no"],
+          "correct_option": "an",
+          "explanation": "Use 'an' before words starting with a vowel sound."
+        },
+        {
+          "id": "eng_10",
+          "difficulty": 1,
+          "goal": "English Trivia",
+          "code_lines": [
+            "What figure of speech compares two things using 'like' or 'as'?",
+            "",
+            "Answer: ___BLANK___"
+          ],
+          "blank_line_index": 2,
+          "options": ["Simile", "Metaphor", "Hyperbole", "Irony"],
+          "correct_option": "Simile",
+          "explanation": "A simile makes a comparison using 'like' or 'as'."
+        }
+      ]
+    }
+  }
+}

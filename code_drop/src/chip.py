@@ -3,6 +3,7 @@ import math
 import pygame
 from src.ui.theme import COLORS
 from src.ui.color_utils import hex_to_rgb
+from src.ui.components import draw_bevel_rect, draw_glossy_circle
 from config import (
     CHIP_WIDTH,
     CHIP_HEIGHT,
@@ -39,7 +40,7 @@ class Chip:
     CORRECT = "correct"
     WRONG = "wrong"
 
-    def __init__(self, text: str, slot_index: int, slot_x: int, slot_y_start: int):
+    def __init__(self, text: str, slot_index: int, slot_x: int, slot_y_start: int, width: int = CHIP_WIDTH):
         self.text = text
         self.slot_index = slot_index
 
@@ -51,7 +52,7 @@ class Chip:
         self.x = self.slot_x
         self.y = self.slot_y
 
-        self.width = CHIP_WIDTH
+        self.width = width
         self.height = CHIP_HEIGHT
 
         self.state = Chip.IDLE
@@ -178,22 +179,35 @@ class Chip:
             border_color = _DANGER_RGB
 
         pill_rect = pygame.Rect(draw_x, draw_y, r.width, r.height)
-        pygame.draw.rect(surface, bg, pill_rect, border_radius=CHIP_BORDER_RADIUS)
-        pygame.draw.rect(surface, border_color, pill_rect, width=2, border_radius=CHIP_BORDER_RADIUS)
+        chip_radius = 12
 
-        # Keyboard focus glow
-        if self.focused and self.state in (Chip.IDLE, Chip.FOCUSED):
-            pulse = math.sin(self._elapsed * 4.0) * 0.3 + 0.7  # 0.4 to 1.0
-            glow_alpha = int(80 * pulse)
-            glow_rect = pill_rect.inflate(6, 6)
-            glow_surf = pygame.Surface((glow_rect.width, glow_rect.height), pygame.SRCALPHA)
-            pygame.draw.rect(glow_surf, (*_ACCENT_SECONDARY, glow_alpha), glow_surf.get_rect(), border_radius=CHIP_BORDER_RADIUS + 3)
-            surface.blit(glow_surf, glow_rect)
+        # 3D-beveled chip body
+        border_col = _ACCENT_SECONDARY if (self.focused and self.state in (Chip.IDLE, Chip.FOCUSED)) else (20, 22, 38)
+        draw_bevel_rect(surface, pill_rect, bg, radius=chip_radius, lip=5, border_color=border_col, gloss=True)
 
-        # Text
+        # Glossy A/B/C/D-style circular 1/2/3/4 badge (purple, green, red, amber)
+        badge_colors = [
+            hex_to_rgb(COLORS["accent_purple"]),
+            _SUCCESS_RGB,
+            _DANGER_RGB,
+            _ACCENT_RGB,
+        ]
+        badge_col = badge_colors[self.slot_index % len(badge_colors)]
+        badge_cx = int(draw_x + 26)
+        badge_cy = int(draw_y + (r.height - 4) / 2)
+        draw_glossy_circle(surface, (badge_cx, badge_cy), 14, badge_col)
+
+        idx_surf = font.render(str(self.slot_index + 1), True, (255, 255, 255))
+        if idx_surf.get_height() > 18:
+            scale = 16 / idx_surf.get_height()
+            idx_surf = pygame.transform.smoothscale(idx_surf, (max(1, int(idx_surf.get_width() * scale)), max(1, int(idx_surf.get_height() * scale))))
+        surface.blit(idx_surf, idx_surf.get_rect(center=(badge_cx, badge_cy - 1)))
+
+        # Text (centered in remaining area to the right of badge)
         text_color = _TEXT_RGB if self.state != Chip.CORRECT else _BG_RGB
         text_surf = font.render(self.text, True, text_color)
-        text_rect = text_surf.get_rect(center=(draw_x + r.width / 2, draw_y + r.height / 2))
+        text_cx = draw_x + 42 + (r.width - 42) / 2
+        text_rect = text_surf.get_rect(center=(text_cx, draw_y + (r.height - 4) / 2))
         surface.blit(text_surf, text_rect)
 
     @staticmethod

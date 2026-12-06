@@ -65,16 +65,32 @@ class TimerBar:
             return _DANGER_RGB   # red
 
     def draw(self, surface: pygame.Surface):
-        """Render the timer bar."""
-        bg_rect = self.rect.copy()
-        bg_rect.height = TIMER_BAR_HEIGHT
-        bg_rect.y = self.rect.y
+        """Render a chunky segmented arcade timer bar (matching the reference style)."""
+        bar_h = max(16, self.rect.height)
+        bg_rect = pygame.Rect(self.rect.x, self.rect.y, self.rect.width, bar_h)
+        radius = bar_h // 2
 
-        # Background track
-        pygame.draw.rect(surface, _BORDER_RGB, bg_rect, border_radius=TIMER_BAR_HEIGHT // 2)
+        # Outer dark pill frame
+        recessed = hex_to_rgb(COLORS["surface_recessed"])
+        pygame.draw.rect(surface, recessed, bg_rect, border_radius=radius)
+        pygame.draw.rect(surface, _BORDER_RGB, bg_rect, width=2, border_radius=radius)
 
-        # Fill
-        if self.fraction > 0:
-            fill_w = int(bg_rect.width * self.fraction)
-            fill_rect = pygame.Rect(bg_rect.x, bg_rect.y, fill_w, TIMER_BAR_HEIGHT)
-            pygame.draw.rect(surface, self.color, fill_rect, border_radius=TIMER_BAR_HEIGHT // 2)
+        # Segmented glowing pills inside
+        segments = 24
+        pad_x = 6
+        pad_y = 4
+        gap = 4
+        inner_w = bg_rect.width - pad_x * 2
+        seg_w = max(4, (inner_w - (segments - 1) * gap) // segments)
+        seg_h = max(4, bar_h - pad_y * 2)
+        active_count = int(round(self.fraction * segments))
+        fill_col = self.color
+
+        for i in range(segments):
+            sx = bg_rect.x + pad_x + i * (seg_w + gap)
+            sy = bg_rect.y + pad_y
+            seg_rect = pygame.Rect(sx, sy, seg_w, seg_h)
+            if i < active_count:
+                pygame.draw.rect(surface, fill_col, seg_rect, border_radius=seg_h // 2)
+            else:
+                pygame.draw.rect(surface, (36, 40, 62), seg_rect, border_radius=seg_h // 2)

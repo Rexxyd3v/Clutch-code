@@ -30,13 +30,15 @@ from config import (
 )
 from src.ui.theme import COLORS, RADIUS
 from src.ui.color_utils import hex_to_rgb
+from src.ui.components import draw_bevel_rect
 
 from src.hand_tracker import HandTracker
 from src.snippet_manager import SnippetManager
+from src.highscore_manager import HighScoreManager
 from src.chip import Chip
 from src.code_card import CodeCard
 from src.timer_bar import TimerBar
-from src.effects import FlashOverlay, FloatingText, TransitionFade
+from src.effects import FlashOverlay, FloatingText, TransitionFade, ConfettiSystem
 from src.ui import UI
 from src.audio import Audio
 from src.splash import SplashScreen
@@ -96,13 +98,15 @@ class Game:
         self.hand_tracker = HandTracker()
         self.snippet_manager = SnippetManager()
         self.snippet_manager.load()
+        self.highscores = HighScoreManager()
         from src.menu import Menu
-        self.menu = Menu(self.snippet_manager, self._fonts)
+        self.menu = Menu(self.snippet_manager, self._fonts, highscores=self.highscores)
         self.ui = UI()
         self.audio = Audio()
         self.flash = FlashOverlay()
         self.float_text = FloatingText()
         self.transition = TransitionFade()
+        self.confetti = ConfettiSystem()
 
         self.score = 0
         self.lives = LIVES_START
@@ -112,6 +116,8 @@ class Game:
         self.total_snippets = 0
         self._wrong_answer_triggered = False
         self._language_icon = None
+        self._is_new_high_score = False
+        self._best_score = 0
 
         self._calc_layout()
         self.code_card = CodeCard(self.card_rect, self._fonts["code"], self._fonts["small"])
@@ -122,6 +128,7 @@ class Game:
 
         self._was_grabbing = False
         self._mouse_pos = (self._window_w // 2, self._window_h // 2)
+        self._mouse_active_until = 0
 
         # Keyboard chip selection state
         self._focused_chip_index = -1
@@ -137,6 +144,7 @@ class Game:
         self.splash.update(dt)
         if self.splash.is_done:
             self.state = Game.MENU
+            self.menu.state = self.menu.MODE
             self.menu.notify_resize()
 
     def _draw_splash(self, cursor_x, cursor_y, is_grabbing):
@@ -152,87 +160,98 @@ class Game:
         if self.snippet_manager.current:
             self.code_card.set_snippet(self.snippet_manager.current, self.snippet_manager.progress[0] - 1)
         for i, chip in enumerate(self.chips):
+            chip.width = self._chip_width
             chip.slot_x = self._chips_x
             chip.slot_y = self._chips_y_start + i * CHIP_VERTICAL_SPACING
             chip.x = chip.slot_x
             chip.y = chip.slot_y
 
     def _load_fonts(self) -> dict:
-        font_path = FONT_PATH
+        fonts_dir = os.path.dirname(FONT_PATH)
         fallback = FONT_FALLBACK
-        fonts = {}
-        try:
-            fonts["code"] = pygame.font.Font(font_path, FONT_SIZE_CODE)
-            fonts["chip"] = pygame.font.Font(font_path, FONT_SIZE_CHIP)
-            fonts["header"] = pygame.font.Font(font_path, FONT_SIZE_HEADER)
-            fonts["score"] = pygame.font.Font(font_path, FONT_SIZE_SCORE)
-            fonts["float"] = pygame.font.Font(font_path, FONT_SIZE_FLOAT)
-            fonts["small"] = pygame.font.Font(font_path, 14)
-            fonts["large"] = pygame.font.Font(font_path, 36)
-            fonts["extra_large"] = pygame.font.Font(font_path, 50)
-            bruce_path = os.path.join(os.path.dirname(font_path), "BruceForeverRegular-X3jd2.ttf")
-            fonts["bruce_title"] = pygame.font.Font(bruce_path, 74)
-            fonts["bruce_logo"] = pygame.font.Font(bruce_path, 24)
-        except FileNotFoundError:
-            fonts["code"] = pygame.font.SysFont(fallback, FONT_SIZE_CODE)
-            fonts["chip"] = pygame.font.SysFont(fallback, FONT_SIZE_CHIP)
-            fonts["header"] = pygame.font.SysFont(fallback, FONT_SIZE_HEADER)
-            fonts["score"] = pygame.font.SysFont(fallback, FONT_SIZE_SCORE)
-            fonts["float"] = pygame.font.SysFont(fallback, FONT_SIZE_FLOAT)
-            fonts["small"] = pygame.font.SysFont(fallback, 14)
-            fonts["large"] = pygame.font.SysFont(fallback, 36)
-            fonts["extra_large"] = pygame.font.SysFont(fallback, 50)
-            fonts["bruce_title"] = pygame.font.SysFont(fallback, 74)
-            fonts["bruce_logo"] = pygame.font.SysFont(fallback, 24)
-        return fonts
+
+        def _font(filename: str, size: int) -> pygame.font.Font:
+            path = os.path.join(fonts_dir, filename)
+            try:
+                return pygame.font.Font(path, size)
+            except (FileNotFoundError, OSError):
+                return pygame.font.SysFont(fallback, size)
+
+        return {
+            "code": _font("RobotoMono-Regular.ttf", FONT_SIZE_CODE),
+            "chip": _font("RobotoMono-Regular.ttf", FONT_SIZE_CHIP),
+            "header": _font("Exo2-ExtraBold.ttf", FONT_SIZE_HEADER),
+            "score": _font("Exo2-ExtraBold.ttf", FONT_SIZE_SCORE),
+            "float": _font("RobotoMono-Regular.ttf", FONT_SIZE_FLOAT),
+            "small": _font("RobotoMono-Regular.ttf", 14),
+            "large": _font("Exo2-ExtraBold.ttf", 36),
+            "extra_large": _font("BruceForeverRegular-X3jd2.ttf", 50),
+            "bruce_title": _font("BruceForeverRegular-X3jd2.ttf", 68),
+            "bruce_logo": _font("BruceForeverRegular-X3jd2.ttf", 22),
+        }
 
     def _calc_layout(self):
         w = self._window_w
         h = self._window_h
         header_h = int(h * HEADER_HEIGHT_RATIO)
         self.header_rect = pygame.Rect(0, 0, w, header_h)
-        gap_top = 8
+        gap_top = 12
         remaining_y = header_h + gap_top
-        remaining_h = h - remaining_y - 16
-        col_gap = int(w * 0.02)
+        remaining_h = h - remaining_y - 20
+        col_gap = int(w * 0.025)
         margin_x = int(w * CARD_WIDTH_OFFSET)
         card_w = int(w * CARD_WIDTH_RATIO)
-        card_h = int(remaining_h * 0.85)
+        card_h = int(remaining_h * 0.84)
         card_x = margin_x
-        card_y = remaining_y + (remaining_h - card_h) // 2
+        card_y = remaining_y + (remaining_h - card_h) // 2 - 10
         self.card_rect = pygame.Rect(card_x, card_y, card_w, card_h)
-        timer_y = card_y + card_h + 8
-        timer_w = card_w
-        timer_x = card_x
-        self.timer_rect = pygame.Rect(timer_x, timer_y, timer_w, 6)
-        chips_w = int(w * CHIPS_COLUMN_WIDTH_RATIO)
+        timer_y = card_y + card_h + 14
+        self.timer_rect = pygame.Rect(card_x, timer_y, card_w, 18)
+
+        # Right column: Options Tray panel aligned with CodeCard
+        chips_w = max(240, w - (card_x + card_w + col_gap) - margin_x)
         chips_x = card_x + card_w + col_gap
-        chips_y_start = remaining_y + (remaining_h - 4 * CHIP_VERTICAL_SPACING) // 2
-        self.chips_rect = pygame.Rect(chips_x, chips_y_start, chips_w, 4 * CHIP_VERTICAL_SPACING)
-        self._chips_x = chips_x + (chips_w - CHIP_WIDTH) // 2
+        self.chips_panel_rect = pygame.Rect(chips_x, card_y, chips_w, card_h)
+
+        self._chip_width = min(max(CHIP_WIDTH, chips_w - 48), 320)
+        tray_header_h = 56
+        stack_h = 3 * CHIP_VERTICAL_SPACING + 54  # 4 chips total height
+        tray_body_top = card_y + tray_header_h
+        tray_body_h = card_h - tray_header_h
+        chips_y_start = tray_body_top + max(16, (tray_body_h - stack_h) // 2)
+        self.chips_rect = pygame.Rect(chips_x, chips_y_start, chips_w, stack_h)
+        self._chips_x = chips_x + (chips_w - self._chip_width) // 2
         self._chips_y_start = chips_y_start
 
     def _setup_current_snippet(self):
         snippet = self.snippet_manager.current
         if not snippet:
             return
-        self.code_card.set_snippet(snippet, self.snippet_manager.progress[0] - 1, self.menu.chosen_language)
+        is_trivia = getattr(self.snippet_manager, "mode", "code") == "trivia"
+        self.code_card.set_snippet(snippet, self.snippet_manager.progress[0] - 1, self.menu.chosen_language, is_trivia=is_trivia)
         self.chips.clear()
         self.held_chip = None
         self._last_answer_correct = False
         self._correct_chip_text = None
         self._focused_chip_index = -1
         for i, opt in enumerate(snippet["options"]):
-            chip = Chip(opt, i, self._chips_x, self._chips_y_start)
+            chip = Chip(opt, i, self._chips_x, self._chips_y_start, width=self._chip_width)
             self.chips.append(chip)
         self.timer_bar.start()
 
     def _poll_input(self) -> tuple[int, int, bool]:
         cursor_x, cursor_y, is_grabbing = self.hand_tracker.update()
-        if self.hand_tracker.cap is None or not self.hand_tracker.cap.isOpened():
+        mouse_pressed = pygame.mouse.get_pressed()[0]
+        mouse_recent = pygame.time.get_ticks() < self._mouse_active_until
+        hand_ok = (
+            self.hand_tracker.cap is not None
+            and self.hand_tracker.cap.isOpened()
+            and getattr(self.hand_tracker, "hand_detected", False)
+        )
+        if mouse_pressed or mouse_recent or not hand_ok:
             mouse_pos = pygame.mouse.get_pos()
             cursor_x, cursor_y = mouse_pos
-            is_grabbing = pygame.mouse.get_pressed()[0]
+            is_grabbing = mouse_pressed
         else:
             scale_x = self._window_w / WINDOW_WIDTH
             scale_y = self._window_h / WINDOW_HEIGHT
@@ -255,8 +274,10 @@ class Game:
                 self._update(dt, cursor_x, cursor_y, is_grabbing)
                 self._draw(cursor_x, cursor_y, is_grabbing)
             elif self.state == Game.GAME_OVER:
+                self.confetti.update(dt)
                 self._draw_game_over()
             elif self.state == Game.VICTORY:
+                self.confetti.update(dt)
                 self._draw_victory()
             pygame.display.flip()
         self._cleanup()
@@ -295,14 +316,19 @@ class Game:
                 self.menu.notify_resize()
             elif event.type == pygame.KEYDOWN:
                 if self.state == Game.MENU:
+                    in_editor = (self.menu.state == self.menu.EDITOR)
                     self.menu.handle_key_event(event, self._window_w, self._window_h)
                     if self.menu.start_requested:
                         self._start_game_from_menu()
+                    if in_editor and event.key == pygame.K_ESCAPE:
+                        continue
                 if event.key == pygame.K_ESCAPE:
                     self.running = False
                 elif event.key == pygame.K_F11:
                     self._toggle_fullscreen()
                 elif event.key == pygame.K_r and (self.state in (Game.GAME_OVER, Game.VICTORY)):
+                    self._replay_same_mode()
+                elif event.key == pygame.K_m and (self.state in (Game.GAME_OVER, Game.VICTORY)):
                     self._restart()
                 elif self.state == Game.SPLASH:
                     self.splash.skip()
@@ -352,12 +378,15 @@ class Game:
                         self.code_card.scroll_to_bottom()
             elif event.type == pygame.MOUSEMOTION:
                 self._mouse_pos = event.pos
+                self._mouse_active_until = pygame.time.get_ticks() + 1500
                 if self.state == Game.MENU:
                     self.menu.update_hover(event.pos, self._window_w, self._window_h)
                 if self.state == Game.PLAYING:
                     self.code_card._scrollbar_hovered = self.code_card.is_scrollbar_hit(event.pos[0], event.pos[1])
                     if self.code_card._scrollbar_dragging:
                         self.code_card.handle_scrollbar_drag(event.pos[0], event.pos[1])
+            elif event.type == pygame.MOUSEWHEEL and self.state == Game.MENU and self.menu.state == self.menu.EDITOR:
+                self.menu.handle_event(event, self._window_w, self._window_h)
             elif event.type == pygame.MOUSEWHEEL and self.state == Game.PLAYING:
                 self.code_card.scroll_by(-event.y * CARD_LINE_HEIGHT)
             elif event.type == pygame.MOUSEBUTTONDOWN and self.state == Game.SPLASH:
@@ -368,6 +397,8 @@ class Game:
             elif event.type == pygame.MOUSEBUTTONDOWN and self.state in (Game.GAME_OVER, Game.VICTORY):
                 pos = event.pos
                 if hasattr(self.ui, '_restart_btn_rect') and self.ui._restart_btn_rect.collidepoint(pos):
+                    self._replay_same_mode()
+                elif hasattr(self.ui, '_menu_btn_rect') and self.ui._menu_btn_rect.collidepoint(pos):
                     self._restart()
                 elif hasattr(self.ui, '_quit_btn_rect') and self.ui._quit_btn_rect.collidepoint(pos):
                     self.running = False
@@ -376,6 +407,7 @@ class Game:
                 if self.menu.start_requested:
                     self._start_game_from_menu()
             elif event.type == pygame.MOUSEBUTTONDOWN and self.state == Game.PLAYING:
+                self._mouse_active_until = pygame.time.get_ticks() + 1500
                 if self.code_card.is_scrollbar_hit(event.pos[0], event.pos[1]):
                     self.code_card.handle_scrollbar_drag(event.pos[0], event.pos[1])
                 elif not self.held_chip:
@@ -406,13 +438,16 @@ class Game:
                 self._gesture_prev_y = cursor_y
 
         if self.state == Game.MENU:
-            self.menu.handle_gesture(cursor_x, cursor_y, is_grabbing, self._window_w, self._window_h)
-            if self.menu.start_requested:
-                self._start_game_from_menu()
+            # Only trigger gesture click on rising edge of hand-fist (real mouse clicks use MOUSEBUTTONDOWN)
+            if is_grabbing and not self._was_grabbing and not pygame.mouse.get_pressed()[0]:
+                self.menu.handle_gesture(cursor_x, cursor_y, True, self._window_w, self._window_h)
+                if self.menu.start_requested:
+                    self._start_game_from_menu()
+            self._was_grabbing = is_grabbing
 
     def _start_game_from_menu(self):
         self.snippet_manager.select(self.menu.chosen_language)
-        self.chosen_language_key = self.menu.chosen_language
+        self.chosen_language_key = self.menu.get_score_key(self.menu.chosen_language) if hasattr(self.menu, "get_score_key") else self.menu.chosen_language
         cats = dict(self.snippet_manager.get_categories())
         self.current_language = cats.get(self.menu.chosen_language, self.menu.chosen_language)
         self.total_snippets = len(self.snippet_manager.snippets)
@@ -445,6 +480,7 @@ class Game:
         self._background.update(dt)
         self.flash.update(dt)
         self.float_text.update(dt)
+        self.confetti.update(dt)
         timer_expired = self.timer_bar.update(dt)
         if timer_expired:
             self._was_grabbing = True
@@ -506,11 +542,16 @@ class Game:
         float_x = drop_zone.centerx
         float_y = drop_zone.top
         self.float_text.spawn(f"+{points}", float_x, float_y, self._fonts["float"])
+        self.confetti.burst(drop_zone.centerx, drop_zone.centery, count=36)
         has_more = self.snippet_manager.advance()
         if has_more:
             self.transition.start()
             self._setup_current_snippet()
         else:
+            self._is_new_high_score, self._best_score = self.highscores.update_score(
+                self.chosen_language_key, self.score
+            )
+            self.confetti.celebrate(self._window_w, self._window_h, count=120)
             self.state = Game.VICTORY
 
     def _handle_wrong_answer(self):
@@ -522,6 +563,11 @@ class Game:
         self.flash.trigger(self._colors["danger"])
         self.audio.play("wrong")
         if self.lives <= 0:
+            self._is_new_high_score, self._best_score = self.highscores.update_score(
+                self.chosen_language_key, self.score
+            )
+            if self._is_new_high_score:
+                self.confetti.celebrate(self._window_w, self._window_h, count=90)
             self.state = Game.GAME_OVER
         else:
             for chip in self.chips:
@@ -529,8 +575,34 @@ class Game:
             self.held_chip = None
             self.timer_bar.start()
 
+    def _draw_chips_tray(self):
+        """Draw the right-column tactile 3D Options Tray behind the answer chips."""
+        r = self.chips_panel_rect
+        tray_bg = hex_to_rgb(COLORS["surface_panel"])
+        tray_header_bg = hex_to_rgb(COLORS["surface_secondary"])
+        border_col = self._colors["card_border"]
+
+        draw_bevel_rect(self.screen, r, tray_bg, radius=14, lip=6, gloss=False)
+
+        # Header band
+        header_rect = pygame.Rect(r.x + 2, r.y + 2, r.width - 4, 46)
+        pygame.draw.rect(
+            self.screen,
+            tray_header_bg,
+            header_rect,
+            border_top_left_radius=12,
+            border_top_right_radius=12,
+        )
+        pygame.draw.line(self.screen, border_col, (r.x + 2, header_rect.bottom), (r.right - 2, header_rect.bottom), 2)
+
+        title_s = self._fonts["small"].render("OPTIONS", True, hex_to_rgb(COLORS["accent_secondary"]))
+        hint_s = self._fonts["small"].render("1–4 or drag", True, self._colors["text_muted"])
+        self.screen.blit(title_s, title_s.get_rect(midleft=(r.x + 18, header_rect.centery)))
+        self.screen.blit(hint_s, hint_s.get_rect(midright=(r.right - 18, header_rect.centery)))
+
     def _draw(self, cursor_x=None, cursor_y=None, is_grabbing=False):
-        self.screen.fill(self._colors["bg"])
+        self._background.draw(self.screen)
+        self._draw_chips_tray()
         if self.snippet_manager.current:
             flash_color = self.flash.color if self.flash.active else None
             self.code_card.draw(self.screen, flash_color)
@@ -538,6 +610,7 @@ class Game:
         for chip in self.chips:
             chip.draw(self.screen, self._fonts["chip"])
         self.float_text.draw(self.screen)
+        self.confetti.draw(self.screen)
         self.flash.draw(self.screen)
         self.transition.draw(self.screen)
         self.ui.draw_header(
@@ -562,37 +635,70 @@ class Game:
         )
 
     def _draw_game_over(self):
-        self.screen.fill(self._colors["bg"])
+        self._background.draw(self.screen)
         self.ui.draw_header(
             self.screen, self.header_rect, self.score, 0,
             self.snippets_completed, self.total_snippets,
             self._fonts["header"], self._fonts["score"], self._fonts["small"],
             language=self.current_language,
+            language_icon=self._language_icon,
         )
         self.ui.draw_game_over(
             self.screen, self.score, self.snippets_completed,
             self.total_snippets,
             self._fonts["large"], self._fonts["small"], self._fonts["score"],
+            is_new_high_score=self._is_new_high_score,
+            best_score=self._best_score,
         )
+        self.confetti.draw(self.screen)
 
     def _draw_victory(self):
-        self.screen.fill(self._colors["bg"])
+        self._background.draw(self.screen)
         self.ui.draw_header(
             self.screen, self.header_rect, self.score, self.lives,
             self.snippets_completed, self.total_snippets,
             self._fonts["header"], self._fonts["score"], self._fonts["small"],
             language=self.current_language,
+            language_icon=self._language_icon,
         )
         self.ui.draw_victory(
             self.screen, self.score,
             self._fonts["large"], self._fonts["small"], self._fonts["score"],
+            snippets_completed=self.snippets_completed,
+            total_snippets=self.total_snippets,
+            is_new_high_score=self._is_new_high_score,
+            best_score=self._best_score,
         )
+        self.confetti.draw(self.screen)
+
+    def _replay_same_mode(self):
+        """Immediately replay the current mode and category."""
+        self.score = 0
+        self.lives = LIVES_START
+        self.snippets_completed = 0
+        self._is_new_high_score = False
+        self._best_score = 0
+        self.held_chip = None
+        self.chips = []
+        self._was_grabbing = False
+        self.flash = FlashOverlay()
+        self.float_text = FloatingText()
+        self.transition = TransitionFade()
+        self.confetti = ConfettiSystem()
+        self.timer_bar.stop()
+        self.timer_bar.reset()
+        self.snippet_manager.select(self.menu.chosen_language)
+        self.total_snippets = len(self.snippet_manager.snippets)
+        self._setup_current_snippet()
+        self.state = Game.PLAYING
 
     def _restart(self):
         from src.menu import Menu
         self.score = 0
         self.lives = LIVES_START
         self.snippets_completed = 0
+        self._is_new_high_score = False
+        self._best_score = 0
         self.held_chip = None
         self.chips = []
         self._was_grabbing = False
@@ -600,9 +706,11 @@ class Game:
         self.flash = FlashOverlay()
         self.float_text = FloatingText()
         self.transition = TransitionFade()
+        self.confetti = ConfettiSystem()
         self.timer_bar.stop()
         self.timer_bar.reset()
-        self.menu = Menu(self.snippet_manager, self._fonts)
+        self.menu = Menu(self.snippet_manager, self._fonts, highscores=self.highscores)
+        self.menu.state = Menu.MODE
         self.menu.notify_resize()
         self.state = Game.MENU
 

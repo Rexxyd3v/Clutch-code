@@ -11,7 +11,7 @@ All tunable values live here so they can be adjusted without touching game logic
 WINDOW_WIDTH = 1200
 WINDOW_HEIGHT = 760
 FPS = 60
-WINDOW_TITLE = "Clutch Code"
+WINDOW_TITLE = "Clutch Drop"
 
 # ── Colors ──
 COLOR_CARD = "#282A3A"
@@ -87,7 +87,9 @@ LIVES_START = 3
 SCORE_CORRECT_BASE = 100
 
 # ── Font ──
-FONT_PATH = "assets/fonts/JetBrainsMono-Regular.ttf"
+import os as _os
+_BASE_DIR = _os.path.dirname(_os.path.abspath(__file__))
+FONT_PATH = _os.path.join(_BASE_DIR, "assets", "fonts", "RobotoMono-Regular.ttf")
 FONT_FALLBACK = "Consolas"
 FONT_SIZE_GOAL = 17              # Snippet objective/instruction text in code card
 FONT_SIZE_CODE = 24              # Larger for readability
