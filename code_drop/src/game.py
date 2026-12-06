@@ -71,6 +71,12 @@ class Game:
         flags = pygame.RESIZABLE
         self.screen = pygame.display.set_mode((self._window_w, self._window_h), flags)
         pygame.display.set_caption(WINDOW_TITLE)
+        icon_path = os.path.join(IMAGES_DIR, "app_icon.png")
+        if os.path.exists(icon_path):
+            try:
+                pygame.display.set_icon(pygame.image.load(icon_path))
+            except Exception:
+                pass
 
         try:
             hwnd = pygame.display.get_wm_info()["window"]

@@ -1,6 +1,5 @@
 
-import cv2
-import mediapipe as mp
+import threading
 import numpy as np
 from collections import deque
 from typing import Any, Optional, Tuple
@@ -22,11 +21,11 @@ class HandTracker:
     """Captures webcam and tracks a single hand to return cursor + grab state."""
 
     def __init__(self):
-        self.cap: Optional[cv2.VideoCapture] = None
+        self.cap: Optional[Any] = None
         self.hands: Optional[Any] = None
-        self._init_mediapipe()
-        if self.hands is not None:
-            self._init_camera()
+        self._cv2: Optional[Any] = None
+        self._ready = False
+        self._closing = False
 
         # Smoothing: moving average buffer + exponential smooth
         self._buffer: deque = deque(maxlen=SMOOTHING_FRAMES)
@@ -39,7 +38,29 @@ class HandTracker:
         self.is_grabbing: bool = False
         self.hand_detected: bool = False
 
+        # Load OpenCV + MediaPipe + Webcam asynchronously so the window opens immediately
+        self._init_thread = threading.Thread(target=self._init_async, daemon=True)
+        self._init_thread.start()
+
+    def _init_async(self):
+        if self._closing:
+            return
+        try:
+            import cv2
+            self._cv2 = cv2
+        except Exception:
+            return
+        self._init_mediapipe()
+        if self.hands is not None and not self._closing:
+            self._init_camera()
+        self._ready = True
+
     def _init_mediapipe(self):
+        try:
+            import mediapipe as mp
+        except Exception:
+            self.hands = None
+            return
         if not hasattr(mp, "solutions") or not hasattr(mp.solutions, "hands"):
             print("[WARN] mediapipe.solutions.hands unavailable — running with mouse/keyboard fallback.")
             self.hands = None
@@ -52,16 +73,20 @@ class HandTracker:
         )
 
     def _init_camera(self):
+        cv2 = self._cv2
+        if cv2 is None:
+            return
         # Try without CAP_DSHOW first — avoids extra popup window
-        self.cap = cv2.VideoCapture(CAMERA_ID)
-        if not self.cap or not self.cap.isOpened():
-            self.cap = cv2.VideoCapture(CAMERA_ID, cv2.CAP_DSHOW)
-        if not self.cap or not self.cap.isOpened():
+        cap = cv2.VideoCapture(CAMERA_ID)
+        if not cap or not cap.isOpened():
+            cap = cv2.VideoCapture(CAMERA_ID, cv2.CAP_DSHOW)
+        if not cap or not cap.isOpened():
             print("[WARN] No webcam detected — running with mouse fallback.")
             self.cap = None
             return
-        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_WIDTH)
-        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_HEIGHT)
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_WIDTH)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_HEIGHT)
+        self.cap = cap
 
     def _is_fist(self, landmarks) -> bool:
         """
@@ -91,9 +116,10 @@ class HandTracker:
 
     def update(self) -> Tuple[float, float, bool]:
         """Process one camera frame. Returns (cursor_x, cursor_y, is_grabbing)."""
-        if self.cap is None or self.hands is None:
+        if not self._ready or self.cap is None or self.hands is None or self._cv2 is None:
             return (self.cursor_x, self.cursor_y, self.is_grabbing)
 
+        cv2 = self._cv2
         success, frame = self.cap.read()
         if not success:
             return (self.cursor_x, self.cursor_y, self.is_grabbing)
@@ -130,7 +156,10 @@ class HandTracker:
         return (self.cursor_x, self.cursor_y, self.is_grabbing)
 
     def release(self):
+        self._closing = True
         if self.cap:
             self.cap.release()
+            self.cap = None
         if self.hands:
             self.hands.close()
+            self.hands = None
